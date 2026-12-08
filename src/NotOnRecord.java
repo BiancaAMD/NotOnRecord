@@ -3,20 +3,36 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 
 public class NotOnRecord {
+
+    static BufferedReader leer = new BufferedReader(new InputStreamReader(System.in));
+
+
+    //=============== COLORES ==============================
+    final static String RESET = "\u001B[0m";
+    final static String ROJO  = "\u001B[31m";
+    final static String VERDE = "\u001B[32m";
+    final static String AMARILLO = "\u001B[33m";
+    final static String AZUL     = "\u001B[34m";
+    final static String MAGENTA  = "\u001B[35m";
+    final static String CIAN     = "\u001B[36m";
+    final static String NEGRITA  = "\u001B[1m";
+
+    public static String mostrarMenuInicio(BufferedReader leer) throws IOException{
+            String opcion;
+            System.out.println("");
+            System.out.println(NEGRITA + AMARILLO + "========== MENÚ PRINCIPAL ==========" + RESET );
+            System.out.println("1. Empezar partida");
+            System.out.println("2. Cómo jugar");
+            System.out.println("3. Salir del juego");
+            System.out.print(NEGRITA + "Opción: " + RESET);
+            opcion = leer.readLine();
+            return opcion;
+    }
+
+
+
     public static void main(String[] args) throws IOException{
         //parte declarativa
-        BufferedReader leer = new BufferedReader(new InputStreamReader(System.in));
-
-        // ===================== COLORES =====================
-        final String RESET = "\u001B[0m";
-        final String ROJO  = "\u001B[31m";
-        final String VERDE = "\u001B[32m";
-        final String AMARILLO = "\u001B[33m";
-        final String AZUL     = "\u001B[34m";
-        final String MAGENTA  = "\u001B[35m";
-        final String CIAN     = "\u001B[36m";
-        final String NEGRITA  = "\u001B[1m";
-
         // ========================== CONSTANTES ==========================
         final int MAX_ERRORES      = 3;
         final int NUM_RESIDENTES   = 5;
@@ -54,11 +70,8 @@ public class NotOnRecord {
         final int DANO_MAX = 50; //daño max que se puede hacer
 
         // ===================== ARRAYS: REGISTRO =========================
-        // Arrays paralelos: la misma posición describe al mismo residente
-        String[] nombres   = new String[NUM_RESIDENTES];
-        String[] pisos     = new String[NUM_RESIDENTES];
-        String[] dnis      = new String[NUM_RESIDENTES];
-        String[] telefonos = new String[NUM_RESIDENTES];
+        // Arrays bidimensionales
+        String[][] registro = new String[5][4];
 
         
         //ABECEDARIO --> nos servirá para , en el caso de que el DNI sea incorrecto, generar una letra mala
@@ -73,30 +86,31 @@ public class NotOnRecord {
 
         // ======== 1. CARGA DE DATOS =========
         //RESIDENTES
-        nombres[0] = "Julián Ramírez";
-        pisos[0] = "3";
-        dnis[0] = "K23O45P";
-        telefonos[0] = "3030";
+        //columna: 0-> nombre  1-> piso  2->  DNI  3-> teléfono
+        registro[0][0]="Julián Ramírez"; 
+        registro[0][1] = "3";
+        registro[0][2] = "K23O45P";
+        registro[0][3] = "3030";
 
-        nombres[1] = "Karla Real";
-        pisos [1] = pisos[0];
-        dnis [1] = "O13234D";
-        telefonos[1] = telefonos[0];
+        registro[1][0]="Karla Real"; 
+        registro[1][1] = registro[0][1];
+        registro[1][2] = "O13234D";
+        registro[1][3] = registro[0][3];
 
-        nombres[2] = "Sonia Doñoro";
-        pisos[2] = "2";
-        dnis[2] = "W24509U"; 
-        telefonos[2] = "2020";
+        registro[2][0]="Sonia Doñoro"; 
+        registro[2][1] = "2";
+        registro[2][2] = "W24509U";
+        registro[2][3] = "2020";
 
-        nombres[3] = "Fran Pardo";
-        pisos[3] = pisos[2];
-        dnis[3] = "L96436N";
-        telefonos[3] = telefonos[2];
+        registro[3][0] = "Fran Pardo";
+        registro[3][1] = registro[2][1];
+        registro[3][2] = "L96436N";
+        registro[3][3] = registro[2][3];
 
-        nombres[4] = "Cristina Casado";
-        pisos[4] = "1";
-        dnis[4] = "K34424F";
-        telefonos[4] = "1010";
+        registro[4][0] = "Cristina Casado";
+        registro[4][1] = "1";
+        registro[4][2] = "K34424F";
+        registro[4][3] = "1010";
 
         //NOMBRES COMO PISTAS
         nombresCambiados[0] = "Julian Ramirez";
@@ -117,13 +131,7 @@ public class NotOnRecord {
         String opcionPrincipal;
 
         do {
-            System.out.println("");
-            System.out.println(NEGRITA + AMARILLO + "========== MENÚ PRINCIPAL ==========" + RESET );
-            System.out.println("1. Empezar partida");
-            System.out.println("2. Cómo jugar");
-            System.out.println("3. Salir del juego");
-            System.out.print(NEGRITA + "Opción: " + RESET);
-            opcionPrincipal = leer.readLine();
+            opcionPrincipal = mostrarMenuInicio(leer);
 
             switch (opcionPrincipal) {
                 case "1": {
@@ -155,14 +163,14 @@ public class NotOnRecord {
 
                             //RELLENAMOS DATOS VISITANTE, COPIAMOS DEL REGISTRO 
                             //NOTA: [0] es nombre, [1] es piso y [2] es DNI
-                            datosDeclarados[0] = nombres[posResidente];
-                            datosDeclarados[1] = pisos[posResidente];
-                            datosDeclarados[2] = dnis[posResidente];
+                            datosDeclarados[0] = registro[posResidente][0];
+                            datosDeclarados[1] = registro[posResidente][1];
+                            datosDeclarados[2] = registro[posResidente][2];
 
                             //buscamos al otro residente del mismo piso y generamos si estará en casa o no
                             posConviviente = -1; // -1 significa nadie: ninguna posición de un array puede valer -1. Suponemos que vive solo porque hay casos así
                             for (int i = 0; i < NUM_RESIDENTES; i++) {
-                                if (pisos[i].equals(pisos[posResidente]) && i != posResidente) { //con la segunda parte nos aseguramos de no coger al propio visitante
+                                if (registro[i][1].equals(registro[posResidente][1]) && i != posResidente) { //con la segunda parte nos aseguramos de no coger al propio visitante
                                     posConviviente = i;
                                 }
                             }
@@ -195,7 +203,7 @@ public class NotOnRecord {
                                         
                                     case 2:
                                         int posicionLetraRandom = (int)(Math.random()*abecedario.length);
-                                        datosDeclarados[2] = abecedario[posicionLetraRandom]+ dnis[posResidente];
+                                        datosDeclarados[2] = abecedario[posicionLetraRandom]+ registro[posResidente][2];
                                         break;
 
                                     case 3:
@@ -257,7 +265,7 @@ public class NotOnRecord {
                                                     System.out.println("---------------------------------------------------");
                                                     System.out.print(RESET);
                                                     for (int i = 0; i < NUM_RESIDENTES; i++) {
-                                                    System.out.printf("%-20s| %-5s| %-10s| %-8s |%n", nombres[i], pisos[i], dnis[i], telefonos[i]);
+                                                    System.out.printf("%-20s| %-5s| %-10s| %-8s |%n", registro[i][0], registro[i][1], registro[i][2], registro[i][3]);
 
                                                     }
                                                     System.out.print(NEGRITA);
@@ -297,14 +305,14 @@ public class NotOnRecord {
 
                                                         llamadaRealizada = true;
 
-                                                        if (numeroTelefono.equals(telefonos[posResidente]) && convivienteEnCasa) {
-                                                        System.out.println(AZUL + NEGRITA + nombres[posConviviente] + ": " + RESET + "¿Diga?");
-                                                        System.out.println(CIAN + NEGRITA + "PORTERO: " + RESET + "¿Está " + nombres[posResidente] + " en casa?");
+                                                        if (numeroTelefono.equals(registro[posResidente][3]) && convivienteEnCasa) {
+                                                        System.out.println(AZUL + NEGRITA + registro[posConviviente][0] + ": " + RESET + "¿Diga?");
+                                                        System.out.println(CIAN + NEGRITA + "PORTERO: " + RESET + "¿Está " + registro[posResidente][0] + " en casa?");
                                                         
                                                             if (esImpostor) {
-                                                                System.out.println(AZUL + NEGRITA + nombres[posConviviente] + ": " + RESET + "Sí, aquí está.");
+                                                                System.out.println(AZUL + NEGRITA + registro[posConviviente][0] + ": " + RESET + "Sí, aquí está.");
                                                             } else {
-                                                                System.out.println(AZUL + NEGRITA + nombres[posConviviente] + ": " + RESET + "No, ha salido.");
+                                                                System.out.println(AZUL + NEGRITA + registro[posConviviente][0] + ": " + RESET + "No, ha salido.");
                                                             }
                                                         } else {
                                                             System.out.println("Nadie contesta");
