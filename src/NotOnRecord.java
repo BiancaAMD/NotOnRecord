@@ -6,6 +6,9 @@ public class NotOnRecord {
 
     static BufferedReader leer = new BufferedReader(new InputStreamReader(System.in));
 
+    //Array bidimensional de los residentes y sus datos
+    static String[][] registro = new String[5][4];
+
 
     //=============== COLORES ==============================
     final static String RESET = "\u001B[0m";
@@ -16,6 +19,12 @@ public class NotOnRecord {
     final static String MAGENTA  = "\u001B[35m";
     final static String CIAN     = "\u001B[36m";
     final static String NEGRITA  = "\u001B[1m";
+
+    //============= CONSTANTES ============================
+    final static int MAX_ERRORES      = 3;
+    final static int NUM_RESIDENTES   = 5;
+    final static int PUNTOS_ACIERTO   = 100;
+    final static int PENALIZACION     = 50;  
 
     public static String mostrarMenuInicio(BufferedReader leer) throws IOException{
             String opcion;
@@ -29,16 +38,32 @@ public class NotOnRecord {
             return opcion;
     }
 
+    public static void mostrarNombreJuego(){
+        System.out.println("");
+        System.out.println("█   █  ███  █████     ███  █   █    ████  █████  ███   ███  ████  ████  \r\n" + //
+                        "██  █ █   █   █      █   █ ██  █    █   █ █     █     █   █ █   █ █   █ \r\n" + //
+                        "█ █ █ █   █   █      █   █ █ █ █    ████  ████  █     █   █ ████  █   █ \r\n" + //
+                        "█  ██ █   █   █      █   █ █  ██    █  █  █     █     █   █ █  █  █   █ \r\n" + //
+                        "█   █  ███    █       ███  █   █    █   █ █████  ███   ███  █   █ ████  ");
+                            
+    }
 
+    public static int posicionDelConviviente(int posResidente){
+        boolean encontrado = false;
+        int i = 0;
+        int posConviviente = -1; // -1 significa nadie: ninguna posición de un array puede valer -1. Suponemos que vive solo porque hay casos así
+        do {
+            if (registro[i][1].equals(registro[posResidente][1]) && i != posResidente) { //con la segunda parte nos aseguramos de no coger al propio visitante
+                posConviviente = i;
+                encontrado = true;
+            }
+            i++;
+        } while (encontrado == false || i < NUM_RESIDENTES);
+        return posConviviente;
+    }
 
     public static void main(String[] args) throws IOException{
         //parte declarativa
-        // ========================== CONSTANTES ==========================
-        final int MAX_ERRORES      = 3;
-        final int NUM_RESIDENTES   = 5;
-        final int PUNTOS_ACIERTO   = 100;
-        final int PENALIZACION     = 50;  
-
         // ========================== VARIABLES ===========================
         String numeroTelefono;
 
@@ -71,7 +96,6 @@ public class NotOnRecord {
 
         // ===================== ARRAYS: REGISTRO =========================
         // Arrays bidimensionales
-        String[][] registro = new String[5][4];
 
         
         //ABECEDARIO --> nos servirá para , en el caso de que el DNI sea incorrecto, generar una letra mala
@@ -121,13 +145,8 @@ public class NotOnRecord {
 
 
         //============INTRO================
-        System.out.println("");
-        System.out.println("█   █  ███  █████     ███  █   █    ████  █████  ███   ███  ████  ████  \r\n" + //
-                        "██  █ █   █   █      █   █ ██  █    █   █ █     █     █   █ █   █ █   █ \r\n" + //
-                        "█ █ █ █   █   █      █   █ █ █ █    ████  ████  █     █   █ ████  █   █ \r\n" + //
-                        "█  ██ █   █   █      █   █ █  ██    █  █  █     █     █   █ █  █  █   █ \r\n" + //
-                        "█   █  ███    █       ███  █   █    █   █ █████  ███   ███  █   █ ████  ");
-                     
+        mostrarNombreJuego();
+
         String opcionPrincipal;
 
         do {
@@ -167,14 +186,9 @@ public class NotOnRecord {
                             datosDeclarados[1] = registro[posResidente][1];
                             datosDeclarados[2] = registro[posResidente][2];
 
-                            //buscamos al otro residente del mismo piso y generamos si estará en casa o no
-                            posConviviente = -1; // -1 significa nadie: ninguna posición de un array puede valer -1. Suponemos que vive solo porque hay casos así
-                            for (int i = 0; i < NUM_RESIDENTES; i++) {
-                                if (registro[i][1].equals(registro[posResidente][1]) && i != posResidente) { //con la segunda parte nos aseguramos de no coger al propio visitante
-                                    posConviviente = i;
-                                }
-                            }
-                            convivienteEnCasa = posConviviente != -1 && Math.random() < 0.5; //si no vive solo y el num random es menor q 0.5 hay conviviente
+                                //buscamos al otro residente del mismo piso y generamos si estará en casa o no
+                                posConviviente = posicionDelConviviente(posResidente);
+                                convivienteEnCasa = posConviviente != -1 && Math.random() < 0.5; //si no vive solo y el num random es menor q 0.5 hay conviviente
 
 
                             //EN EL CASO DE QUE SEA IMPOSTOR: uno de los tres datos se altera o no
