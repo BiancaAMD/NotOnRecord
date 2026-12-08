@@ -349,62 +349,19 @@ public class NotOnRecord {
 
     public static void mostrarDecision() throws IOException{
         String decision = tomarDecision();
-
+        decidido = true;
         if (decision.equalsIgnoreCase("A")) { //le da igual mayusc. que minusc.
-            decidido = true;
-            System.out.println(CIAN+ NEGRITA+ "PORTERO: "+ RESET+ "Genial, puede pasar");
-            System.out.println(MAGENTA+ "*has dejado pasar al visitante*"+ RESET);
-            System.out.println("");
-            if (esImpostor) {
-                System.out.println(ROJO+ "Has fallado, "+ RESET+ "era un impostor");
-                errores = errores + 1;
-                puntos = puntos - PENALIZACION * errores; //penalización creciente
-                System.out.println(ROJO+ "ERRORES: "+ errores +"/"+ MAX_ERRORES+ RESET);
+            dejarPasar();
 
-            }else {
-                System.out.println(VERDE+ "Has acertado, "+ RESET +"era un residente");
-                aciertos = aciertos + 1;
-                puntos = puntos + PUNTOS_ACIERTO;
-                System.out.println(VERDE + "ACIERTOS: "+ RESET + aciertos +"/"+ NUM_RESIDENTES);
-            }
+        }else if (decision.equalsIgnoreCase("B")) {
+            rechazarVisitante(); 
 
-            }else if (decision.equalsIgnoreCase("B")) {
-                decidido=true;
-                if (esImpostor) {
-                    System.out.println(CIAN + NEGRITA +"PORTERO: "+ RESET +"¡Eres un impostor!");
-                    System.out.println("");
-        
-                    switch ((int)(Math.random()*2)) {
-                        case 0: //huye
-                            System.out.println(MAGENTA+ "*EL IMPOSTOR HA SALIDO CORRIENDO*"+ RESET);
-                            aciertos = aciertos + 1;
-                            puntos = puntos + PUNTOS_ACIERTO;
-                            System.out.println(VERDE + "ACIERTOS: "+ RESET + aciertos +"/"+ NUM_RESIDENTES + RESET);
+        }
 
-                            break;
-                    
-                        case 1: //ataca
-                            duelo();
-                        //resultados
-                            mostrarResultadosDuelo();
-                        break;
-                    }
-                
-                }else {
-                    System.out.println(CIAN + NEGRITA +"PORTERO: "+ RESET +"Lo siento, no puede pasar");
-                    System.out.println("");
-                    System.out.println(ROJO + "Has fallado, "+ RESET +"era un residente");
-                    errores = errores + 1;
-                    puntos = puntos - PENALIZACION * errores; //la penalización es creciente
-                    System.out.println(ROJO + "Errores: " + errores + "/" + MAX_ERRORES + RESET);
-                }
-
-            }
-
-            if (errores==MAX_ERRORES&&saludPortero>0) { //acaba partida
-                System.out.println(ROJO+"HAS COMETIDO DEMASIADOS ERRORES"+RESET);
-                partidaTerminada = true;
-            }
+        if (errores==MAX_ERRORES&&saludPortero>0) { //acaba partida
+            System.out.println(ROJO+"HAS COMETIDO DEMASIADOS ERRORES"+RESET);
+            partidaTerminada = true;
+        }
     }
 
     public static void duelo() throws IOException{
@@ -492,16 +449,14 @@ public class NotOnRecord {
     public static void mostrarResultadosDuelo(){
         if (saludPortero<=0) {
             saludPortero = 0;
-            errores = errores + 1; //como nos han derrotado, el impostor puede entrar 
+            sumarError();
             System.out.println("");
             System.out.println(ROJO+ "El impostor te ha derrotado"+ RESET);
             partidaTerminada = true;
-            puntos = puntos - PENALIZACION * errores;
         }else {
             System.out.println(VERDE+ "Has reducido al impostor"+ RESET);
-            aciertos = aciertos +1;
+            sumarAcierto();
             decidido = true;
-            puntos = puntos + PUNTOS_ACIERTO;
         }
 
     }
@@ -546,10 +501,64 @@ public class NotOnRecord {
             System.out.println(CIAN + "- Si tu salud llega a 0, pierdes el duelo y la partida. Cada duelo empieza con el impostor al máximo de salud, la tuya se conserva." + RESET);
     }
 
+    public static void sumarAcierto(){
+        aciertos = aciertos + 1;
+        puntos = puntos + PUNTOS_ACIERTO; 
+        System.out.println(VERDE + "ACIERTOS: "+ RESET + aciertos +"/"+ NUM_RESIDENTES + RESET);
+  
+    }
 
+    public static void sumarError(){
+        errores = errores + 1;
+        puntos = puntos - PENALIZACION * errores; //la penalización es creciente
+        System.out.println(ROJO + "Errores: " + errores + "/" + MAX_ERRORES + RESET);
 
+    }
 
+    public static void dejarPasar(){
+        System.out.println(CIAN+ NEGRITA+ "PORTERO: "+ RESET+ "Genial, puede pasar");
+        System.out.println(MAGENTA+ "*has dejado pasar al visitante*"+ RESET);
+        System.out.println("");
+        if (esImpostor) {
+            System.out.println(ROJO+ "Has fallado, "+ RESET+ "era un impostor");
+            sumarError();
 
+        }else {
+            System.out.println(VERDE+ "Has acertado, "+ RESET +"era un residente");
+            sumarAcierto();
+        }
+    }
+
+    public static void rechazarVisitante() throws IOException{
+        if (esImpostor) {
+            System.out.println(CIAN + NEGRITA +"PORTERO: "+ RESET +"¡Eres un impostor!");
+            System.out.println("");
+
+            reaccionImpostor();
+        
+        }else {
+            System.out.println(CIAN + NEGRITA +"PORTERO: "+ RESET +"Lo siento, no puede pasar");
+            System.out.println("");
+            System.out.println(ROJO + "Has fallado, "+ RESET +"era un residente");
+            sumarError();
+        }
+    }
+
+    public static void reaccionImpostor() throws IOException{
+            switch ((int)(Math.random()*2)) {
+                case 0: //huye
+                    System.out.println(MAGENTA+ "EL IMPOSTOR HA SALIDO CORRIENDO"+ RESET);
+                    sumarAcierto();
+
+                    break;
+            
+                case 1: //ataca
+                    duelo();
+                //resultados
+                    mostrarResultadosDuelo();
+                break;
+            }
+    }
 
     public static void main(String[] args) throws IOException{
         //parte declarativa
@@ -689,9 +698,6 @@ public class NotOnRecord {
                                 }
 
                         }
-
-                
-
                     //RESUMEN CON ESTADISTICAS
                     mostrarEstadisticas();
 
