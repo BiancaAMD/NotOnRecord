@@ -3,53 +3,14 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 
 import util.Colores;
+import util.Ctes;
 
 public class NotOnRecord {
 
-    static BufferedReader leer = new BufferedReader(new InputStreamReader(System.in));
+    // El estado del jugador va en un array que se pasa a los métodos (un array se comparte, un int se copia):
+    // jugador[0] = puntos | jugador[1] = errores | jugador[2] = aciertos | jugador[3] = salud del portero | jugador[4] = refuerzos restantes
 
-    // Visitante actual - todas estas variables cambian su valor en cada turno
-    static boolean esImpostor;
-    static boolean documentoEntregado;
-    static boolean llamadaRealizada;
-    static boolean convivienteEnCasa;
-
-    //BANDERA
-    static boolean partidaTerminada = false;
-
-    //============= CONSTANTES ============================
-    final static int MAX_ERRORES      = 3;
-    final static int NUM_RESIDENTES   = 5;
-    final static int PUNTOS_ACIERTO   = 100;
-    final static int PENALIZACION     = 50;  
-
-    //duelo
-    static final int REFUERZOS_INICIALES = 1;
-    static final int SALUD_INICIAL = 100;
-    static final int DANO_MAX = 50; //daño max que se puede hacer
-    static int saludPortero = SALUD_INICIAL;
-    static int refuerzosRestantes;
-
-    //toma de decisión
-    static boolean decidido = false;
-    static int errores, aciertos, puntos;
-
-
-    //Array bidimensional de los residentes y sus datos
-    static String[][] registro = new String[NUM_RESIDENTES][4];
-
-    //ABECEDARIO --> nos servirá para , en el caso de que el DNI sea incorrecto, generar una letra mala
-    static String[] abecedario = {"A", "B", "C", "D", "E", "F", "H"};
-
-    // ================= ARRAYS: DATOS DEL VISITANTE ==================
-    // Posiciones: [0] nombre, [1] piso, [2] DNI
-    static String[] datosDeclarados = new String[3]; //array con el que tomamos datos de los arrays paralelos, con esto formamos el documento del visitante
-    static String[] nombresCambiados = new String[NUM_RESIDENTES]; //esta nos ayuda a cambiar los nombres en el caso de que sea un impostor 
-
-
-
-
-    public static String mostrarMenuInicio() throws IOException{
+    public static String mostrarMenuInicio(BufferedReader leer) throws IOException{
             String opcion;
             System.out.println("");
             System.out.println(Colores.NEGRITA + Colores.AMARILLO + "========== MENÚ PRINCIPAL ==========" + Colores.RESET );
@@ -71,7 +32,7 @@ public class NotOnRecord {
                             
     }
 
-    public static int buscarConviviente(int posResidente){
+    public static int buscarConviviente(int posResidente, String[][] registro){
         boolean encontrado = false;
         int i = 0;
         int posConviviente = -1; // -1 significa nadie: ninguna posición de un array puede valer -1. Suponemos que vive solo porque hay casos así
@@ -81,12 +42,13 @@ public class NotOnRecord {
                 encontrado = true;
             }
             i++;
-        } while (encontrado == false && i < NUM_RESIDENTES);
+        } while (encontrado == false && i < Ctes.NUM_RESIDENTES);
         return posConviviente;
     }
 
-    public static String[] rellenarDatosVisitante (int posResidente){
-        //NOTA: [0] es nombre, [1] es piso y [2] es DNI
+    public static String[] rellenarDatosVisitante (int posResidente, String[][] registro){
+        // Posiciones: [0] nombre, [1] piso, [2] DNI
+        String[] datosDeclarados = new String[3]; //aquí formamos el documento del visitante copiando los datos del registro
         for (int i = 0; i < datosDeclarados.length; i++) {
             datosDeclarados[i] = registro[posResidente][i];
         }
@@ -102,8 +64,13 @@ public class NotOnRecord {
         return tipoImpostor;
     }
 
-    public static String[] cambiarDatoImpostor(int posResidente, int posConviviente){
-        switch (generarTipoImpostor(posConviviente)) { 
+    public static String[] cambiarDatoImpostor(int posResidente, int tipoImpostor, String[] datosDeclarados, String[][] registro){
+        //ABECEDARIO --> nos servirá para, en el caso de que el DNI sea incorrecto, generar una letra mala
+        String[] abecedario = {"A", "B", "C", "D", "E", "F", "H"};
+        //NOMBRES COMO PISTAS (misma posición que en el registro)
+        String[] nombresCambiados = {"Julian Ramirez", "karla Leal", "Sonio Doñoro", "Fron Pardo", "Cristian Casado"};
+
+        switch (tipoImpostor) { 
 
             case 0:
                 datosDeclarados[0] = nombresCambiados[posResidente];
@@ -125,7 +92,7 @@ public class NotOnRecord {
                 datosDeclarados[2] = abecedario[posicionLetraRandom]+ registro[posResidente][2];
                 break;
             case 3:
-                convivienteEnCasa = true;
+                //documento perfecto: no se altera nada (el conviviente en casa se decide en el main)
                 break;
 
         }
@@ -154,7 +121,7 @@ public class NotOnRecord {
         }
     }
   
-    public static void mostrarDocumento(){
+    public static void mostrarDocumento(String[] datosDeclarados){
         System.out.println(Colores.NEGRITA+Colores.MAGENTA+"");
         System.out.println("+---------------------------------+");
         System.out.println("|            DOCUMENTO            |");
@@ -165,7 +132,7 @@ public class NotOnRecord {
         System.out.println(Colores.NEGRITA+ "+---------------------------------+" + Colores.RESET);
     }
   
-    public static String mostrarMenuOpciones() throws IOException{
+    public static String mostrarMenuOpciones(BufferedReader leer) throws IOException{
         System.out.println(Colores.NEGRITA + Colores.AZUL+ "------------------------------------+"+ Colores.RESET);
         System.out.println(Colores.NEGRITA + "OPCIONES:                           |"+ Colores.RESET);
         System.out.printf("%-2s %-32s%n", "1.", "Consultar registro de residentes |");
@@ -180,13 +147,13 @@ public class NotOnRecord {
         return opcion;
     }
 
-    public static void mostrarRegistro(){
+    public static void mostrarRegistro(String[][] registro){
         System.out.println(Colores.NEGRITA+ Colores.AMARILLO+ "=============REGISTRO DE RESIDENTES================"+ Colores.RESET);
         System.out.print(Colores.NEGRITA);
         System.out.printf("%-20s| %-5s| %-10s| %-5s |%n", "NOMBRE", "PISO", "DNI", "TELÉFONO");
         System.out.println("---------------------------------------------------");
         System.out.print(Colores.RESET);
-        for (int i = 0; i < NUM_RESIDENTES; i++) {
+        for (int i = 0; i < Ctes.NUM_RESIDENTES; i++) {
         System.out.printf("%-20s| %-5s| %-10s| %-8s |%n", registro[i][0], registro[i][1], registro[i][2], registro[i][3]);
 
         }
@@ -196,7 +163,9 @@ public class NotOnRecord {
         System.out.println("");
     }
 
-    public static void entregaDocumento(){
+    // Devuelve true si el visitante entrega el documento nada más llegar
+    public static boolean entregaDocumento(String[] datosDeclarados){
+        boolean documentoEntregado = false;
         System.out.println(Colores.MAGENTA);
         switch ((int) (Math.random() * 2)) { //el visitante puede entregarnos el documento o no
             case 0:
@@ -204,16 +173,18 @@ public class NotOnRecord {
                 System.out.print(Colores.MAGENTA);
                 System.out.printf("%s %n", "*el visitante le entrega su documento* ");
                 System.out.println(Colores.NEGRITA+"");
-                mostrarDocumento();
+                mostrarDocumento(datosDeclarados);
 
                 break;
             case 1:
                 System.out.printf(Colores.MAGENTA + "\s \n"+ "*El visitante no le entrega nada*" + Colores.RESET);
                 break;
             }
+        return documentoEntregado;
     }
 
-    public static void pedirDocumento(){
+    // Devuelve si el documento ha sido entregado después de pedirlo
+    public static boolean pedirDocumento(boolean documentoEntregado, String[] datosDeclarados){
         if (documentoEntregado == false) {
             System.out.println(Colores.NEGRITA+ Colores.CIAN+ "PORTERO: "+ Colores.RESET +"Por favor, entrégueme su documento");
             System.out.println("");
@@ -224,7 +195,7 @@ public class NotOnRecord {
                     System.out.println(Colores.MAGENTA+"");
                     documentoEntregado = true;
                     System.out.printf("%s %n", "*El visitante le entrega su documento* ");
-                    mostrarDocumento();
+                    mostrarDocumento(datosDeclarados);
                     break;
             
                 case 1:
@@ -232,14 +203,14 @@ public class NotOnRecord {
                     System.out.println(Colores.MAGENTA+"");
                     documentoEntregado = true;
                     System.out.printf("%s %n", "*El visitante le entrega su documento* ");
-                    mostrarDocumento();
+                    mostrarDocumento(datosDeclarados);
                     break;
                 case 2:
                     System.out.println(Colores.NEGRITA+ Colores.AZUL+ "VISITANTE: "+Colores.RESET +"Ay si perdón, se me había olvidado"); 
                     System.out.println(Colores.MAGENTA+"");
                     documentoEntregado = true;
                     System.out.printf("%s %n", "*El visitante le entrega su documento* ");
-                    mostrarDocumento();
+                    mostrarDocumento(datosDeclarados);
                     break;
             }
 
@@ -262,9 +233,11 @@ public class NotOnRecord {
             }
 
         }
+        return documentoEntregado;
     }
 
-    public static void llamar(int posResidente, int posConviviente) throws IOException{
+    // Devuelve si la llamada ya se ha realizado en este turno
+    public static boolean llamar(int posResidente, int posConviviente, String[][] registro, boolean convivienteEnCasa, boolean esImpostor, boolean llamadaRealizada, BufferedReader leer) throws IOException{
         if (llamadaRealizada==false) {
                                                     
             System.out.println("Escriba el número de teléfono del apartamento: ");
@@ -274,16 +247,17 @@ public class NotOnRecord {
             llamadaRealizada = true;
 
             if (numeroTelefono.equals(registro[posResidente][3]) && convivienteEnCasa) {
-                dialogosLlamada(posConviviente, posResidente);
+                dialogosLlamada(posConviviente, posResidente, registro, esImpostor);
             } else {
                 System.out.println("Nadie contesta");
             }
         } else {
             System.out.println("Ya ha llamado");
         }
+        return llamadaRealizada;
     }
 
-    public static void dialogosLlamada(int posConviviente, int posResidente){
+    public static void dialogosLlamada(int posConviviente, int posResidente, String[][] registro, boolean esImpostor){
         switch ((int)(Math.random()*3)) {
             case 0:
                 System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posConviviente][0] + ": " + Colores.RESET + "¿Diga?");
@@ -312,7 +286,7 @@ public class NotOnRecord {
                 System.out.println(Colores.CIAN + Colores.NEGRITA + "PORTERO: " + Colores.RESET + "¿Está " + registro[posResidente][0] + " en casa?");
                     
                 if (esImpostor) {
-                    System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posConviviente][0] + ": " + Colores.RESET + "Si, está duchándose ahora momento");
+                    System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posConviviente][0] + ": " + Colores.RESET + "Si, está duchándose ahora mismo");
                 } else {
                     System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posConviviente][0] + ": " + Colores.RESET + "Lleva fuera toda la mañana");
                 }
@@ -322,7 +296,7 @@ public class NotOnRecord {
 
     }
 
-    public static String tomarDecision() throws IOException{
+    public static String tomarDecision(BufferedReader leer) throws IOException{
         String decision;
         do {
             
@@ -339,25 +313,26 @@ public class NotOnRecord {
         return decision;
     }
 
-    public static void mostrarDecision() throws IOException{
-        String decision = tomarDecision();
-        decidido = true;
+    public static void mostrarDecision(boolean esImpostor, int[] jugador, BufferedReader leer) throws IOException{
+        String decision = tomarDecision(leer);
+
         if (decision.equalsIgnoreCase("A")) { //le da igual mayusc. que minusc.
-            dejarPasar();
+            dejarPasar(esImpostor, jugador);
 
         }else if (decision.equalsIgnoreCase("B")) {
-            rechazarVisitante(); 
+            rechazarVisitante(esImpostor, jugador, leer); 
 
         }
 
-        if (errores==MAX_ERRORES&&saludPortero>0) { //acaba partida
+        if (jugador[1]==Ctes.MAX_ERRORES && jugador[3]>0) { //acaba partida
             System.out.println(Colores.ROJO+"HAS COMETIDO DEMASIADOS ERRORES"+Colores.RESET);
-            partidaTerminada = true;
         }
     }
 
-    public static void duelo() throws IOException{
-        int saludImpostor = SALUD_INICIAL;
+    public static void duelo(int[] jugador, BufferedReader leer) throws IOException{
+        int saludPortero = jugador[3];
+        int refuerzosRestantes = jugador[4];
+        int saludImpostor = Ctes.SALUD_INICIAL;
         boolean haBloqueadoAnterior = false;
         int dano;
         String accionDuelo;
@@ -368,7 +343,7 @@ public class NotOnRecord {
 
             boolean bloqueando = false;
 
-            System.out.println("VIDA: "+ saludPortero + "/"+ SALUD_INICIAL + " | VIDA IMPOSTOR: " + saludImpostor +"/"+ SALUD_INICIAL);
+            System.out.println("VIDA: "+ saludPortero + "/"+ Ctes.SALUD_INICIAL + " | VIDA IMPOSTOR: " + saludImpostor +"/"+ Ctes.SALUD_INICIAL);
             System.out.println("");
             System.out.println("1. Atacar");
             System.out.println("2. Bloquear ataque");
@@ -379,7 +354,7 @@ public class NotOnRecord {
             switch (accionDuelo) {
                 //nuestro turno
                 case "1":
-                    dano = (int) (Math.random()*DANO_MAX) + 1;
+                    dano = (int) (Math.random()*Ctes.DANO_MAX) + 1;
                     saludImpostor = saludImpostor - dano;
                     if (saludImpostor<0) {
                         saludImpostor = 0;
@@ -416,7 +391,7 @@ public class NotOnRecord {
 
             //turno del impostor
             if (saludImpostor>0) {
-                dano = (int) (Math.random()*DANO_MAX) + 1; //el daño es aleatorio, entre 1 y  50 de daño, y ponemos +1 para que el daño no sea 0
+                dano = (int) (Math.random()*Ctes.DANO_MAX) + 1; //el daño es aleatorio, entre 1 y  50 de daño, y ponemos +1 para que el daño no sea 0
                 if (bloqueando) { //no nos hacen daño
                     System.out.println(Colores.MAGENTA+"*has bloqueado el ataque del impostor*"+Colores.RESET);
                     haBloqueadoAnterior = true;
@@ -436,34 +411,36 @@ public class NotOnRecord {
             haBloqueadoAnterior = bloqueando;
             
         }
+
+        //guardamos en el array del jugador cómo ha quedado tras el duelo
+        jugador[3] = saludPortero;
+        jugador[4] = refuerzosRestantes;
     }
 
-    public static void mostrarResultadosDuelo(){
-        if (saludPortero<=0) {
-            saludPortero = 0;
-            sumarError();
+    public static void mostrarResultadosDuelo(int[] jugador){
+        if (jugador[3]<=0) {
+            jugador[3] = 0;
+            sumarError(jugador);
             System.out.println("");
             System.out.println(Colores.ROJO+ "El impostor te ha derrotado"+ Colores.RESET);
-            partidaTerminada = true;
         }else {
             System.out.println(Colores.VERDE+ "Has reducido al impostor"+ Colores.RESET);
-            sumarAcierto();
-            decidido = true;
+            sumarAcierto(jugador);
         }
 
     }
 
-    public static void mostrarEstadisticas(){
+    public static void mostrarEstadisticas(int[] jugador){
         System.out.println(Colores.NEGRITA+Colores.AMARILLO+ "========== FIN DE LA JORNADA =========="+ Colores.RESET);
         
-        System.out.println("Puntos: "+ puntos);
-        System.out.println("Errores: "+ errores +"/"+ MAX_ERRORES);
-        System.out.println("Aciertos: "+ aciertos+"/"+ NUM_RESIDENTES);
-        if (errores==MAX_ERRORES || saludPortero<=0 ) {
+        System.out.println("Puntos: "+ jugador[0]);
+        System.out.println("Errores: "+ jugador[1] +"/"+ Ctes.MAX_ERRORES);
+        System.out.println("Aciertos: "+ jugador[2]+"/"+ Ctes.NUM_RESIDENTES);
+        if (jugador[1]==Ctes.MAX_ERRORES || jugador[3]<=0 ) {
             System.out.println(Colores.ROJO+ Colores.NEGRITA+ "GAME OVER"+ Colores.RESET);
-        }else if (puntos>=400) {
+        }else if (jugador[0]>=400) {
             System.out.println(Colores.VERDE+ "Valoración: EXPERTO"+ Colores.RESET); 
-        }else if (puntos>=200) {
+        }else if (jugador[0]>=200) {
             System.out.println(Colores.AZUL+ "Valoración: PROFESIONAL"+ Colores.RESET);
         }else {
             System.out.println(Colores.AMARILLO+ "Valoración: NOVATO"+ Colores.RESET);
@@ -482,85 +459,87 @@ public class NotOnRecord {
             System.out.println(Colores.CIAN + "0. Abandonar la jornada." + Colores.RESET);
             System.out.println("");
             System.out.println(Colores.CIAN + Colores.NEGRITA + "Reglas:" + Colores.RESET);
-            System.out.println(Colores.CIAN + "- Acertar suma " + PUNTOS_ACIERTO + " puntos. Fallar suma un error y resta puntos de forma creciente." + Colores.RESET);
-            System.out.println(Colores.CIAN + "- Fallas si dejas pasar a un impostor o rechazas a un residente. Con " + MAX_ERRORES + " errores pierdes la jornada." + Colores.RESET);
+            System.out.println(Colores.CIAN + "- Acertar suma " + Ctes.PUNTOS_ACIERTO + " puntos. Fallar suma un error y resta puntos de forma creciente." + Colores.RESET);
+            System.out.println(Colores.CIAN + "- Fallas si dejas pasar a un impostor o rechazas a un residente. Con " + Ctes.MAX_ERRORES + " errores pierdes la jornada." + Colores.RESET);
             System.out.println(Colores.CIAN + "- Un impostor puede falsificar algún dato del documento o presentar uno perfecto. Un mismo visitante puede volver a aparecer." + Colores.RESET);
             System.out.println(Colores.CIAN + "- Si rechazas a un impostor, puede huir o atacarte y empezará un duelo." + Colores.RESET);
             System.out.println(Colores.CIAN + Colores.NEGRITA + "Duelo:" + Colores.RESET);
             System.out.println(Colores.CIAN + "1. Atacar: haces un daño aleatorio al impostor." + Colores.RESET);
             System.out.println(Colores.CIAN + "2. Bloquear: no recibes daño en esa ronda, pero no puedes bloquear dos veces seguidas." + Colores.RESET);
-            System.out.println(Colores.CIAN + "3. Pedir refuerzos: reducen al impostor al instante, pero solo tienes " + REFUERZOS_INICIALES + " por partida." + Colores.RESET);
+            System.out.println(Colores.CIAN + "3. Pedir refuerzos: reducen al impostor al instante, pero solo tienes " + Ctes.REFUERZOS_INICIALES + " por partida." + Colores.RESET);
             System.out.println(Colores.CIAN + "- Si tu salud llega a 0, pierdes el duelo y la partida. Cada duelo empieza con el impostor al máximo de salud, la tuya se conserva." + Colores.RESET);
     }
 
-    public static void sumarAcierto(){
-        aciertos = aciertos + 1;
-        puntos = puntos + PUNTOS_ACIERTO; 
-        System.out.println(Colores.VERDE + "ACIERTOS: "+ Colores.RESET + aciertos +"/"+ NUM_RESIDENTES + Colores.RESET);
+    public static void sumarAcierto(int[] jugador){
+        jugador[2] = jugador[2] + 1;
+        jugador[0] = jugador[0] + Ctes.PUNTOS_ACIERTO; 
+        System.out.println(Colores.VERDE + "ACIERTOS: "+ Colores.RESET + jugador[2] +"/"+ Ctes.NUM_RESIDENTES + Colores.RESET);
   
     }
 
-    public static void sumarError(){
-        errores = errores + 1;
-        puntos = puntos - PENALIZACION * errores; //la penalización es creciente
-        System.out.println(Colores.ROJO + "Errores: " + errores + "/" + MAX_ERRORES + Colores.RESET);
+    public static void sumarError(int[] jugador){
+        jugador[1] = jugador[1] + 1;
+        jugador[0] = jugador[0] - Ctes.PENALIZACION * jugador[1]; //la penalización es creciente
+        System.out.println(Colores.ROJO + "Errores: " + jugador[1] + "/" + Ctes.MAX_ERRORES + Colores.RESET);
 
     }
 
-    public static void dejarPasar(){
+    public static void dejarPasar(boolean esImpostor, int[] jugador){
         System.out.println(Colores.CIAN + Colores.NEGRITA + "PORTERO: " + Colores.RESET + "Genial, puede pasar");
         System.out.println(Colores.MAGENTA + "*has dejado pasar al visitante*" + Colores.RESET);
         System.out.println("");
         if (esImpostor) {
             System.out.println(Colores.ROJO + "Has fallado, " + Colores.RESET + "era un impostor");
-            sumarError();
+            sumarError(jugador);
 
         }else {
             System.out.println(Colores.VERDE + "Has acertado, " + Colores.RESET + "era un residente");
-            sumarAcierto();
+            sumarAcierto(jugador);
         }
     }
 
-    public static void rechazarVisitante() throws IOException{
+    public static void rechazarVisitante(boolean esImpostor, int[] jugador, BufferedReader leer) throws IOException{
         if (esImpostor) {
             System.out.println(Colores.CIAN + Colores.NEGRITA + "PORTERO: " + Colores.RESET + "¡Eres un impostor!");
             System.out.println("");
 
-            reaccionImpostor();
+            reaccionImpostor(jugador, leer);
         
         }else {
             System.out.println(Colores.CIAN + Colores.NEGRITA + "PORTERO: " + Colores.RESET + "Lo siento, no puede pasar");
             System.out.println("");
             System.out.println(Colores.ROJO + "Has fallado, " + Colores.RESET + "era un residente");
-            sumarError();
+            sumarError(jugador);
         }
     }
 
-    public static void reaccionImpostor() throws IOException{
+    public static void reaccionImpostor(int[] jugador, BufferedReader leer) throws IOException{
             switch ((int)(Math.random()*2)) {
                 case 0: //huye
                     System.out.println(Colores.MAGENTA + "EL IMPOSTOR HA SALIDO CORRIENDO" + Colores.RESET);
-                    sumarAcierto();
+                    sumarAcierto(jugador);
 
                     break;
             
                 case 1: //ataca
-                    duelo();
+                    duelo(jugador, leer);
                 //resultados
-                    mostrarResultadosDuelo();
+                    mostrarResultadosDuelo(jugador);
                 break;
             }
     }
 
     public static void main(String[] args) throws IOException{
-        //parte declarativa
-        // ========================== VARIABLES ===========================
+        //parte declarativa: solo lo imprescindible, el resto va dentro de los métodos o del turno que lo usa
+        BufferedReader leer = new BufferedReader(new InputStreamReader(System.in));
 
-        // Visitante actual - todas estas variables cambian su valor en cada turno
-        int posResidente, posConviviente;  // posición del residente del que cogemos datos (0 a NUM_RESIDENTES - 1) y saber si en el piso hay alguien más
+        //Array bidimensional de los residentes y sus datos
+        String[][] registro = new String[Ctes.NUM_RESIDENTES][4];
 
-        // Control del menú
-        String opcion;
+        //Estado del jugador: [0] puntos, [1] errores, [2] aciertos, [3] salud del portero, [4] refuerzos restantes
+        int[] jugador = new int[5];
+
+        String opcionPrincipal;
 
         //cuerpo del programa
 
@@ -592,89 +571,81 @@ public class NotOnRecord {
         registro[4][2] = "K34424F";
         registro[4][3] = "1010";
 
-        //NOMBRES COMO PISTAS
-        nombresCambiados[0] = "Julian Ramirez";
-        nombresCambiados[1] = "karla Leal";
-        nombresCambiados[2] = "Sonio Doñoro";
-        nombresCambiados[3] = "Fron Pardo";
-        nombresCambiados[4] = "Cristian Casado";
-
 
         //============INTRO================
         mostrarNombreJuego();
 
-        String opcionPrincipal;
-
         do {
-            opcionPrincipal = mostrarMenuInicio();
+            opcionPrincipal = mostrarMenuInicio(leer);
 
             switch (opcionPrincipal) {
                 case "1": {
                        
-                        //INICIALIZO VARIABLES
-                        puntos = 0;
-                        errores = 0;
-                        aciertos = 0;
-                        saludPortero = SALUD_INICIAL;
-                        partidaTerminada = false;
-                        refuerzosRestantes = REFUERZOS_INICIALES;
+                        //INICIALIZO LA PARTIDA
+                        jugador[0] = 0;                              // puntos
+                        jugador[1] = 0;                              // errores
+                        jugador[2] = 0;                              // aciertos
+                        jugador[3] = Ctes.SALUD_INICIAL;             // salud del portero
+                        jugador[4] = Ctes.REFUERZOS_INICIALES;       // refuerzos restantes
+                        boolean partidaTerminada = false;
                         
 
                         //============JUEGO================
 
-                        for (int contador = 0; contador < NUM_RESIDENTES && !partidaTerminada; contador++) {
+                        for (int contador = 0; contador < Ctes.NUM_RESIDENTES && !partidaTerminada; contador++) {
 
                             // GENERAR UN VISITANTE E INDICAR SI ES IMPOSTOR O NO
-                            posResidente = (int) (Math.random() * NUM_RESIDENTES);
-                            esImpostor = Math.random() < 0.50; // si sale un num menor que 0.5 será impostor
-
-                            //CONDICIONES: reiniciamos para que no queden restos
-                            llamadaRealizada = false;    
-                            decidido = false;          
-                            documentoEntregado = false;
+                            // (estas variables se crean en cada turno, así que no hay que reiniciarlas)
+                            int posResidente = (int) (Math.random() * Ctes.NUM_RESIDENTES);
+                            boolean esImpostor = Math.random() < 0.50; // si sale un num menor que 0.5 será impostor
+                            boolean llamadaRealizada = false;
             
                             //RELLENAMOS DATOS VISITANTE
-                            datosDeclarados = rellenarDatosVisitante(posResidente);
+                            String[] datosDeclarados = rellenarDatosVisitante(posResidente, registro);
 
                             //buscamos al otro residente del mismo piso y generamos si estará en casa o no
-                            posConviviente = buscarConviviente(posResidente);
-                            convivienteEnCasa = posConviviente != -1 && Math.random() < 0.5; //si no vive solo y el num random es menor q 0.5 hay conviviente
+                            int posConviviente = buscarConviviente(posResidente, registro);
+                            boolean convivienteEnCasa = posConviviente != -1 && Math.random() < 0.5; //si no vive solo y el num random es menor q 0.5 hay conviviente
 
 
                             //EN EL CASO DE QUE SEA IMPOSTOR: uno de los tres datos se altera o no
                             if (esImpostor) {
-                                datosDeclarados = cambiarDatoImpostor(posResidente, posConviviente );
-
+                                int tipoImpostor = generarTipoImpostor(posConviviente);
+                                datosDeclarados = cambiarDatoImpostor(posResidente, tipoImpostor, datosDeclarados, registro);
+                                if (tipoImpostor == 3) { //documento perfecto: el conviviente siempre en casa para tener pistas
+                                    convivienteEnCasa = true;
+                                }
                             }                            
                             
                                 //==============TURNOS==================
                                 System.out.println("");
                                 System.out.println(Colores.NEGRITA +"TURNO "+ (contador+1) +Colores.RESET);
                                 dialogosInicio();
-                                entregaDocumento();
+                                boolean documentoEntregado = entregaDocumento(datosDeclarados);
                                     
                                 System.out.println(Colores.RESET);
 
+                                String opcion;
                                 do {
 
-                                    opcion = mostrarMenuOpciones();
+                                    opcion = mostrarMenuOpciones(leer);
 
                                     System.out.print(Colores.RESET);
 
                                     if (!opcion.equals("0")) {
                                         switch (opcion) {
                                                 case "1":
-                                                    mostrarRegistro();
+                                                    mostrarRegistro(registro);
                                                     break;
                                             
                                                 case "2":
-                                                    pedirDocumento();
+                                                    documentoEntregado = pedirDocumento(documentoEntregado, datosDeclarados);
                                                     break;
                                                 case "3":
-                                                    llamar(posResidente, posConviviente);
+                                                    llamadaRealizada = llamar(posResidente, posConviviente, registro, convivienteEnCasa, esImpostor, llamadaRealizada, leer);
                                                     break;
                                                 case "4":
-                                                    mostrarDecision();
+                                                    mostrarDecision(esImpostor, jugador, leer);
                                                     break; 
                                                 default:
                                                 System.out.println(Colores.ROJO+"Elija una opción válida"+Colores.RESET);
@@ -682,16 +653,20 @@ public class NotOnRecord {
                                             }
                                     }
 
-                                } while (!opcion.equals("0") && !decidido && partidaTerminada == false);
+                                // el turno acaba al abandonar (0) o al tomar una decisión (4)
+                                } while (!opcion.equals("0") && !opcion.equals("4"));
 
                                 if (opcion.equals("0")) {
                                     System.out.println("Has abandonado la jornada");
                                     partidaTerminada = true; //corta el bucle de turnos
+                                }else {
+                                    //la partida termina por demasiados errores o por perder el duelo
+                                    partidaTerminada = jugador[1]==Ctes.MAX_ERRORES || jugador[3]<=0;
                                 }
 
                         }
                     //RESUMEN CON ESTADISTICAS
-                    mostrarEstadisticas();
+                    mostrarEstadisticas(jugador);
 
                     break;
                 }
@@ -713,4 +688,3 @@ public class NotOnRecord {
         
     }
 }
-
