@@ -1,5 +1,48 @@
 package util;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+
 public class Lector {
+
+    public static String pedirOpcion(BufferedReader leer, int min, int max) throws IOException {
+        String opcion;
+        boolean valido;
+
+        do {
+            valido = true;
+            System.out.print(Colores.NEGRITA + "Opción: " + Colores.RESET);
+            opcion = leer.readLine();
+
+            if (opcion.isEmpty()) {
+                valido = false;
+            }
+
+            for (int i = 0; i < opcion.length(); i++) {
+                if (opcion.charAt(i) < '0' || opcion.charAt(i) > '9') {
+                    valido = false;
+                }
+            }
+
+            if (valido) {
+                int numero = Integer.parseInt(opcion);
+
+                if (numero < min || numero > max) {
+                    valido = false;
+                }
+            }
+
+        } while (valido == false);
+
+        return opcion;
+    }
+
+
+    public static String pedirTexto(BufferedReader leer, String mensaje)throws IOException{
+        String texto;
+        System.out.print(mensaje);
+        texto = leer.readLine();
+        return texto;
+    }
     
 }

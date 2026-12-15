@@ -4,6 +4,7 @@ import java.io.InputStreamReader;
 
 import util.Colores;
 import util.Ctes;
+import util.Lector;
 
 public class NotOnRecord {
 
@@ -17,8 +18,7 @@ public class NotOnRecord {
             System.out.println("1. Empezar partida");
             System.out.println("2. Cómo jugar");
             System.out.println("3. Salir del juego");
-            System.out.print(Colores.NEGRITA + "Opción: " + Colores.RESET);
-            opcion = leer.readLine();
+            opcion = Lector.pedirOpcion(leer, 1, 3);
             return opcion;
     }
 
@@ -141,8 +141,7 @@ public class NotOnRecord {
         System.out.printf("%-2s %-32s | %n", "4.", "Tomar decisión");
         System.out.printf("%-2s %-32s | %n", "0.", "Abandonar jornada");
         System.out.println(Colores.NEGRITA + Colores.AZUL+ "------------------------------------+"+ Colores.RESET);
-        System.out.print(Colores.NEGRITA +"Opción: ");
-        String opcion = leer.readLine();
+        String opcion = Lector.pedirOpcion(leer, 0, 4);
 
         return opcion;
     }
@@ -334,7 +333,6 @@ public class NotOnRecord {
         int refuerzosRestantes = jugador[4];
         int saludImpostor = Ctes.SALUD_INICIAL;
         boolean haBloqueadoAnterior = false;
-        int dano;
         String accionDuelo;
 
 
@@ -343,55 +341,64 @@ public class NotOnRecord {
 
             boolean bloqueando = false;
 
-            System.out.println("VIDA: "+ saludPortero + "/"+ Ctes.SALUD_INICIAL + " | VIDA IMPOSTOR: " + saludImpostor +"/"+ Ctes.SALUD_INICIAL);
-            System.out.println("");
-            System.out.println("1. Atacar");
-            System.out.println("2. Bloquear ataque");
-            System.out.println("3. Pedir refuerzos ("+ refuerzosRestantes +")");
-            System.out.print("Acción: ");
-            accionDuelo = leer.readLine();
+            mostrarMenuDuelo(saludPortero, saludImpostor, refuerzosRestantes);
+            accionDuelo = Lector.pedirOpcion(leer, 1, 3);
+            
             System.out.println("");
             switch (accionDuelo) {
                 //nuestro turno
                 case "1":
-                    dano = (int) (Math.random()*Ctes.DANO_MAX) + 1;
-                    saludImpostor = saludImpostor - dano;
-                    if (saludImpostor<0) {
-                        saludImpostor = 0;
-                    }
-                    System.out.println(Colores.CIAN+"*has golpeado al impostor*"+Colores.RESET);
-                    System.out.println(Colores.ROJO + Colores.NEGRITA +"DAÑO INFLIGIDO: -"+dano + Colores.RESET);
-
+                    saludImpostor = atacar(saludImpostor);
                     break;
             
                 case "2":
-                    if (haBloqueadoAnterior==false) {
-                        bloqueando = true;
-                        System.out.println(Colores.MAGENTA+"*te proteges del siguiente golpe*"+Colores.RESET);
-                        System.out.println("");
-                    }else {
-                        bloqueando = false;
-                        System.out.println(Colores.MAGENTA+"*no puedes bloquear dos veces seguidas, te atacan*"+Colores.RESET);
-                        
-                    }
+                    bloqueando = bloquear(haBloqueadoAnterior);
                     break; 
         
                 case "3":
-                    if (refuerzosRestantes > 0) {
-                        refuerzosRestantes = refuerzosRestantes - 1; //los refuerzos van disminuyendo, son limitados
-                        saludImpostor = 0;
-                        System.out.println(Colores.MAGENTA+"*han llegado los refuerzos y han reducido al impostor*"+Colores.RESET); 
-                    }else {
-                        System.out.println(Colores.MAGENTA+"*no quedan refuerzos*"+Colores.RESET);
-                    }
+                    saludImpostor = pedirRefuerzos(refuerzosRestantes, saludImpostor);
+                    refuerzosRestantes = restarRefuerzo(refuerzosRestantes);
                     break;
                 default:
                     System.out.println(Colores.MAGENTA+"*opción no válida, pierdes el turno*"+Colores.RESET);
             }
 
             //turno del impostor
+            saludPortero = ataqueImpostor(saludImpostor, saludPortero, haBloqueadoAnterior, bloqueando);
+
+            haBloqueadoAnterior = bloqueando;
+            
+        }
+
+        //guardamos en el array del jugador cómo ha quedado tras el duelo
+        jugador[3] = saludPortero;
+        jugador[4] = refuerzosRestantes;
+    }
+
+    private static void mostrarMenuDuelo(int saludPortero, int saludImpostor, int refuerzosRestantes){
+            System.out.println("VIDA: "+ saludPortero + "/"+ Ctes.SALUD_INICIAL + " | VIDA IMPOSTOR: " + saludImpostor +"/"+ Ctes.SALUD_INICIAL);
+            System.out.println("");
+            System.out.println("1. Atacar");
+            System.out.println("2. Bloquear ataque");
+            System.out.println("3. Pedir refuerzos ("+ refuerzosRestantes +")");     
+    }
+
+
+    public static int atacar(int saludImpostor){
+        int dano = (int) (Math.random()*Ctes.DANO_MAX) + 1;
+        saludImpostor = saludImpostor - dano;
+        if (saludImpostor<0) {
+            saludImpostor = 0;
+        }
+        System.out.println(Colores.CIAN+"*has golpeado al impostor*"+Colores.RESET);
+        System.out.println(Colores.ROJO + Colores.NEGRITA +"DAÑO INFLIGIDO: -"+dano + Colores.RESET);
+
+        return saludImpostor;
+    }
+
+    private static int ataqueImpostor(int saludImpostor, int saludPortero, boolean haBloqueadoAnterior, boolean bloqueando){
             if (saludImpostor>0) {
-                dano = (int) (Math.random()*Ctes.DANO_MAX) + 1; //el daño es aleatorio, entre 1 y  50 de daño, y ponemos +1 para que el daño no sea 0
+                int dano = (int) (Math.random()*Ctes.DANO_MAX) + 1; //el daño es aleatorio, entre 1 y  50 de daño, y ponemos +1 para que el daño no sea 0
                 if (bloqueando) { //no nos hacen daño
                     System.out.println(Colores.MAGENTA+"*has bloqueado el ataque del impostor*"+Colores.RESET);
                     haBloqueadoAnterior = true;
@@ -406,15 +413,39 @@ public class NotOnRecord {
                     System.out.println(Colores.ROJO + Colores.NEGRITA +"DAÑO RECIBIDO: -"+dano + Colores.RESET);
                 }
                 
-            }
+            }  
+        return saludPortero;      
+    }
 
-            haBloqueadoAnterior = bloqueando;
+    public static boolean bloquear(boolean haBloqueadoAnterior){
+        boolean bloqueando;
+        if (haBloqueadoAnterior==false) {
+        bloqueando = true;
+        System.out.println(Colores.MAGENTA+"*te proteges del siguiente golpe*"+Colores.RESET);
+        System.out.println("");
+        }else {
+            bloqueando = false;
+            System.out.println(Colores.MAGENTA+"*no puedes bloquear dos veces seguidas, te atacan*"+Colores.RESET);
             
         }
+        return bloqueando;
+    }
 
-        //guardamos en el array del jugador cómo ha quedado tras el duelo
-        jugador[3] = saludPortero;
-        jugador[4] = refuerzosRestantes;
+    private static int pedirRefuerzos(int refuerzosRestantes, int saludImpostor){
+            if (refuerzosRestantes > 0) {
+                saludImpostor = 0;
+                System.out.println(Colores.MAGENTA+"*han llegado los refuerzos y han reducido al impostor*"+Colores.RESET); 
+            }else {
+                System.out.println(Colores.MAGENTA+"*no quedan refuerzos*"+Colores.RESET);
+            } 
+        return saludImpostor;       
+    }
+
+    private static int restarRefuerzo(int refuerzosRestantes){
+        if (refuerzosRestantes>0) {
+            refuerzosRestantes = refuerzosRestantes - 1;
+        }
+        return refuerzosRestantes;
     }
 
     public static void mostrarResultadosDuelo(int[] jugador){
@@ -430,6 +461,9 @@ public class NotOnRecord {
 
     }
 
+
+
+    
     public static void mostrarEstadisticas(int[] jugador){
         System.out.println(Colores.NEGRITA+Colores.AMARILLO+ "========== FIN DE LA JORNADA =========="+ Colores.RESET);
         
