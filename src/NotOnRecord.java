@@ -2,6 +2,8 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
+import util.Colores;
+
 public class NotOnRecord {
 
     static BufferedReader leer = new BufferedReader(new InputStreamReader(System.in));
@@ -45,26 +47,16 @@ public class NotOnRecord {
     static String[] nombresCambiados = new String[NUM_RESIDENTES]; //esta nos ayuda a cambiar los nombres en el caso de que sea un impostor 
 
 
-    //=============== COLORES ==============================
-    final static String RESET = "\u001B[0m";
-    final static String ROJO  = "\u001B[31m";
-    final static String VERDE = "\u001B[32m";
-    final static String AMARILLO = "\u001B[33m";
-    final static String AZUL     = "\u001B[34m";
-    final static String MAGENTA  = "\u001B[35m";
-    final static String CIAN     = "\u001B[36m";
-    final static String NEGRITA  = "\u001B[1m";
-
 
 
     public static String mostrarMenuInicio() throws IOException{
             String opcion;
             System.out.println("");
-            System.out.println(NEGRITA + AMARILLO + "========== MENÚ PRINCIPAL ==========" + RESET );
+            System.out.println(Colores.NEGRITA + Colores.AMARILLO + "========== MENÚ PRINCIPAL ==========" + Colores.RESET );
             System.out.println("1. Empezar partida");
             System.out.println("2. Cómo jugar");
             System.out.println("3. Salir del juego");
-            System.out.print(NEGRITA + "Opción: " + RESET);
+            System.out.print(Colores.NEGRITA + "Opción: " + Colores.RESET);
             opcion = leer.readLine();
             return opcion;
     }
@@ -144,107 +136,107 @@ public class NotOnRecord {
     public static void dialogosInicio(){
         switch ((int)(Math.random()*4)) {
             case 0:
-                System.out.println(NEGRITA + AZUL +"VISITANTE: "+ RESET+ "Buenos días señor portero, ¿me abre por favor? "+ RESET);
+                System.out.println(Colores.NEGRITA + Colores.AZUL +"VISITANTE: "+ Colores.RESET+ "Buenos días señor portero, ¿me abre por favor? "+ Colores.RESET);
                 break;
         
             case 1:
-                System.out.println(NEGRITA + AZUL +"VISITANTE: "+ RESET+ "Hombre, cuánto tiempo, ¿me abres? "+ RESET);
+                System.out.println(Colores.NEGRITA + Colores.AZUL +"VISITANTE: "+ Colores.RESET+ "Hombre, cuánto tiempo, ¿me abres? "+ Colores.RESET);
 
                 break;
             case 2:
-                System.out.println(NEGRITA + AZUL +"VISITANTE: "+ RESET+ "Abre porfa "+ RESET);
+                System.out.println(Colores.NEGRITA + Colores.AZUL +"VISITANTE: "+ Colores.RESET+ "Abre porfa "+ Colores.RESET);
 
                 break;
             case 3:
-                System.out.println(NEGRITA + AZUL +"VISITANTE: "+ RESET+ "¿Me abres? "+ RESET);
+                System.out.println(Colores.NEGRITA + Colores.AZUL +"VISITANTE: "+ Colores.RESET+ "¿Me abres? "+ Colores.RESET);
 
                 break;
         }
     }
   
     public static void mostrarDocumento(){
-        System.out.println(NEGRITA+MAGENTA+"");
+        System.out.println(Colores.NEGRITA+Colores.MAGENTA+"");
         System.out.println("+---------------------------------+");
         System.out.println("|            DOCUMENTO            |");
-        System.out.println("+---------------------------------+"+ RESET);
+        System.out.println("+---------------------------------+"+ Colores.RESET);
         System.out.printf("| NOMBRE: %-23s |%n", datosDeclarados[0]);
         System.out.printf("| PISO:   %-23s |%n", datosDeclarados[1]);
         System.out.printf("| DNI:    %-23s |%n", datosDeclarados[2]);
-        System.out.println(NEGRITA+ "+---------------------------------+" + RESET);
+        System.out.println(Colores.NEGRITA+ "+---------------------------------+" + Colores.RESET);
     }
   
     public static String mostrarMenuOpciones() throws IOException{
-        System.out.println(NEGRITA + AZUL+ "------------------------------------+"+ RESET);
-        System.out.println(NEGRITA + "OPCIONES:                           |"+ RESET);
+        System.out.println(Colores.NEGRITA + Colores.AZUL+ "------------------------------------+"+ Colores.RESET);
+        System.out.println(Colores.NEGRITA + "OPCIONES:                           |"+ Colores.RESET);
         System.out.printf("%-2s %-32s%n", "1.", "Consultar registro de residentes |");
         System.out.printf("%-2s %-32s | %n", "2.", "Pedir documento");
         System.out.printf("%-2s %-32s | %n", "3.", "Llamar al apartamento");
         System.out.printf("%-2s %-32s | %n", "4.", "Tomar decisión");
         System.out.printf("%-2s %-32s | %n", "0.", "Abandonar jornada");
-        System.out.println(NEGRITA + AZUL+ "------------------------------------+"+ RESET);
-        System.out.print(NEGRITA +"Opción: ");
+        System.out.println(Colores.NEGRITA + Colores.AZUL+ "------------------------------------+"+ Colores.RESET);
+        System.out.print(Colores.NEGRITA +"Opción: ");
         String opcion = leer.readLine();
 
         return opcion;
     }
 
     public static void mostrarRegistro(){
-        System.out.println(NEGRITA+ AMARILLO+ "=============REGISTRO DE RESIDENTES================"+ RESET);
-        System.out.print(NEGRITA);
+        System.out.println(Colores.NEGRITA+ Colores.AMARILLO+ "=============REGISTRO DE RESIDENTES================"+ Colores.RESET);
+        System.out.print(Colores.NEGRITA);
         System.out.printf("%-20s| %-5s| %-10s| %-5s |%n", "NOMBRE", "PISO", "DNI", "TELÉFONO");
         System.out.println("---------------------------------------------------");
-        System.out.print(RESET);
+        System.out.print(Colores.RESET);
         for (int i = 0; i < NUM_RESIDENTES; i++) {
         System.out.printf("%-20s| %-5s| %-10s| %-8s |%n", registro[i][0], registro[i][1], registro[i][2], registro[i][3]);
 
         }
-        System.out.print(NEGRITA);
+        System.out.print(Colores.NEGRITA);
         System.out.println("---------------------------------------------------");
-        System.out.print(RESET);
+        System.out.print(Colores.RESET);
         System.out.println("");
     }
 
     public static void entregaDocumento(){
-        System.out.println(MAGENTA);
+        System.out.println(Colores.MAGENTA);
         switch ((int) (Math.random() * 2)) { //el visitante puede entregarnos el documento o no
             case 0:
                 documentoEntregado = true;
-                System.out.print(MAGENTA);
+                System.out.print(Colores.MAGENTA);
                 System.out.printf("%s %n", "*el visitante le entrega su documento* ");
-                System.out.println(NEGRITA+"");
+                System.out.println(Colores.NEGRITA+"");
                 mostrarDocumento();
 
                 break;
             case 1:
-                System.out.printf(MAGENTA + "\s \n"+ "*El visitante no le entrega nada*" + RESET);
+                System.out.printf(Colores.MAGENTA + "\s \n"+ "*El visitante no le entrega nada*" + Colores.RESET);
                 break;
             }
     }
 
     public static void pedirDocumento(){
         if (documentoEntregado == false) {
-            System.out.println(NEGRITA+ CIAN+ "PORTERO: "+ RESET +"Por favor, entrégueme su documento");
+            System.out.println(Colores.NEGRITA+ Colores.CIAN+ "PORTERO: "+ Colores.RESET +"Por favor, entrégueme su documento");
             System.out.println("");
 
             switch ((int)(Math.random()*3)) {
                 case 0:
-                    System.out.println(NEGRITA+ AZUL+ "VISITANTE: "+RESET +"Perdona, aquí tiene "); 
-                    System.out.println(MAGENTA+"");
+                    System.out.println(Colores.NEGRITA+ Colores.AZUL+ "VISITANTE: "+Colores.RESET +"Perdona, aquí tiene "); 
+                    System.out.println(Colores.MAGENTA+"");
                     documentoEntregado = true;
                     System.out.printf("%s %n", "*El visitante le entrega su documento* ");
                     mostrarDocumento();
                     break;
             
                 case 1:
-                    System.out.println(NEGRITA+ AZUL+ "VISITANTE: "+RESET +"Uy claro, toma"); 
-                    System.out.println(MAGENTA+"");
+                    System.out.println(Colores.NEGRITA+ Colores.AZUL+ "VISITANTE: "+Colores.RESET +"Uy claro, toma"); 
+                    System.out.println(Colores.MAGENTA+"");
                     documentoEntregado = true;
                     System.out.printf("%s %n", "*El visitante le entrega su documento* ");
                     mostrarDocumento();
                     break;
                 case 2:
-                    System.out.println(NEGRITA+ AZUL+ "VISITANTE: "+RESET +"Ay si perdón, se me había olvidado"); 
-                    System.out.println(MAGENTA+"");
+                    System.out.println(Colores.NEGRITA+ Colores.AZUL+ "VISITANTE: "+Colores.RESET +"Ay si perdón, se me había olvidado"); 
+                    System.out.println(Colores.MAGENTA+"");
                     documentoEntregado = true;
                     System.out.printf("%s %n", "*El visitante le entrega su documento* ");
                     mostrarDocumento();
@@ -255,17 +247,17 @@ public class NotOnRecord {
         }else {
             switch ((int)(Math.random()*3)) {
                 case 0:
-                    System.out.println(NEGRITA+ AZUL+ "VISITANTE: "+RESET +"Pero... Ya se lo he dado");
-                    System.out.println(MAGENTA+"*el visitante le señala el documento*");
+                    System.out.println(Colores.NEGRITA+ Colores.AZUL+ "VISITANTE: "+Colores.RESET +"Pero... Ya se lo he dado");
+                    System.out.println(Colores.MAGENTA+"*el visitante le señala el documento*");
                     break;
             
                 case 1:
-                    System.out.println(NEGRITA+ AZUL+ "VISITANTE: "+RESET +"¿Cómo? Lo tienes ahí");
-                    System.out.println(MAGENTA+"*el visitante le señala el documento*");
+                    System.out.println(Colores.NEGRITA + Colores.AZUL + "VISITANTE: " + Colores.RESET + "¿Cómo? Lo tienes ahí");
+                    System.out.println(Colores.MAGENTA + "*el visitante le señala el documento*");
                     break;
                 case 2:
-                    System.out.println(NEGRITA+ AZUL+ "VISITANTE: "+RESET +"A alguien le faltan las gafas");
-                    System.out.println(MAGENTA+"*el visitante le señala el documento*");
+                    System.out.println(Colores.NEGRITA + Colores.AZUL + "VISITANTE: " + Colores.RESET + "A alguien le faltan las gafas");
+                    System.out.println(Colores.MAGENTA + "*el visitante le señala el documento*");
                     break;
             }
 
@@ -294,35 +286,35 @@ public class NotOnRecord {
     public static void dialogosLlamada(int posConviviente, int posResidente){
         switch ((int)(Math.random()*3)) {
             case 0:
-                System.out.println(AZUL + NEGRITA + registro[posConviviente][0] + ": " + RESET + "¿Diga?");
-                System.out.println(CIAN + NEGRITA + "PORTERO: " + RESET + "¿Está " + registro[posResidente][0] + " en casa?");
+                System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posConviviente][0] + ": " + Colores.RESET + "¿Diga?");
+                System.out.println(Colores.CIAN + Colores.NEGRITA + "PORTERO: " + Colores.RESET + "¿Está " + registro[posResidente][0] + " en casa?");
                     
                 if (esImpostor) {
-                    System.out.println(AZUL + NEGRITA + registro[posConviviente][0] + ": " + RESET + "Sí, aquí está.");
+                    System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posConviviente][0] + ": " + Colores.RESET + "Sí, aquí está.");
                 } else {
-                    System.out.println(AZUL + NEGRITA + registro[posConviviente][0] + ": " + RESET + "No, ha salido.");
+                    System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posConviviente][0] + ": " + Colores.RESET + "No, ha salido.");
                 }
                 break;
         
             case 1:
-                System.out.println(AZUL + NEGRITA + registro[posConviviente][0] + ": " + RESET + "Sí?");
-                System.out.println(CIAN + NEGRITA + "PORTERO: " + RESET + "¿Está " + registro[posResidente][0] + " en casa?");
+                System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posConviviente][0] + ": " + Colores.RESET + "Sí?");
+                System.out.println(Colores.CIAN + Colores.NEGRITA + "PORTERO: " + Colores.RESET + "¿Está " + registro[posResidente][0] + " en casa?");
                     
                 if (esImpostor) {
-                    System.out.println(AZUL + NEGRITA + registro[posConviviente][0] + ": " + RESET + "Sí, te lo paso");
-                    System.out.println(AZUL + NEGRITA + registro[posResidente][0] + ": " + RESET + "Hola, estoy en casa.");
+                    System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posConviviente][0] + ": " + Colores.RESET + "Sí, te lo paso");
+                    System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posResidente][0] + ": " + Colores.RESET + "Hola, estoy en casa.");
                 } else {
-                    System.out.println(AZUL + NEGRITA + registro[posConviviente][0] + ": " + RESET + "No, no está , ha salido hace un rato");
+                    System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posConviviente][0] + ": " + Colores.RESET + "No, no está , ha salido hace un rato");
                 }
                 break;
             case 2:
-                System.out.println(AZUL + NEGRITA + registro[posConviviente][0] + ": " + RESET + "Holaa, aquí "+  registro[posConviviente][0]+ ", dime");
-                System.out.println(CIAN + NEGRITA + "PORTERO: " + RESET + "¿Está " + registro[posResidente][0] + " en casa?");
+                System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posConviviente][0] + ": " + Colores.RESET + "Holaa, aquí "+  registro[posConviviente][0]+ ", dime");
+                System.out.println(Colores.CIAN + Colores.NEGRITA + "PORTERO: " + Colores.RESET + "¿Está " + registro[posResidente][0] + " en casa?");
                     
                 if (esImpostor) {
-                    System.out.println(AZUL + NEGRITA + registro[posConviviente][0] + ": " + RESET + "Si, está duchándose ahora mismo");
+                    System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posConviviente][0] + ": " + Colores.RESET + "Si, está duchándose ahora momento");
                 } else {
-                    System.out.println(AZUL + NEGRITA + registro[posConviviente][0] + ": " + RESET + "Lleva fuera toda la mañana");
+                    System.out.println(Colores.AZUL + Colores.NEGRITA + registro[posConviviente][0] + ": " + Colores.RESET + "Lleva fuera toda la mañana");
                 }
                 break;
 
@@ -339,7 +331,7 @@ public class NotOnRecord {
             System.out.print("Seleccione una opción: ");
             decision = leer.readLine();
             if (!decision.equalsIgnoreCase("A") && !decision.equalsIgnoreCase("B")) {
-                System.out.println(ROJO+ NEGRITA+ "Tome una decisión válida"+ RESET);
+                System.out.println(Colores.ROJO+ Colores.NEGRITA+ "Tome una decisión válida"+ Colores.RESET);
             }
 
         } while (!decision.equalsIgnoreCase("A") && !decision.equalsIgnoreCase("B"));
@@ -359,7 +351,7 @@ public class NotOnRecord {
         }
 
         if (errores==MAX_ERRORES&&saludPortero>0) { //acaba partida
-            System.out.println(ROJO+"HAS COMETIDO DEMASIADOS ERRORES"+RESET);
+            System.out.println(Colores.ROJO+"HAS COMETIDO DEMASIADOS ERRORES"+Colores.RESET);
             partidaTerminada = true;
         }
     }
@@ -371,7 +363,7 @@ public class NotOnRecord {
         String accionDuelo;
 
 
-        System.out.println(ROJO+NEGRITA +"*EL IMPOSTOR TE ESTÁ ATACANDO*"+ RESET);
+        System.out.println(Colores.ROJO+Colores.NEGRITA +"*EL IMPOSTOR TE ESTÁ ATACANDO*"+ Colores.RESET);
         while (saludPortero>0 && saludImpostor>0) {
 
             boolean bloqueando = false;
@@ -392,19 +384,19 @@ public class NotOnRecord {
                     if (saludImpostor<0) {
                         saludImpostor = 0;
                     }
-                    System.out.println(CIAN+"*has golpeado al impostor*"+RESET);
-                    System.out.println(ROJO + NEGRITA +"DAÑO INFLIGIDO: -"+dano + RESET);
+                    System.out.println(Colores.CIAN+"*has golpeado al impostor*"+Colores.RESET);
+                    System.out.println(Colores.ROJO + Colores.NEGRITA +"DAÑO INFLIGIDO: -"+dano + Colores.RESET);
 
                     break;
             
                 case "2":
                     if (haBloqueadoAnterior==false) {
                         bloqueando = true;
-                        System.out.println(MAGENTA+"*te proteges del siguiente golpe*"+RESET);
+                        System.out.println(Colores.MAGENTA+"*te proteges del siguiente golpe*"+Colores.RESET);
                         System.out.println("");
                     }else {
                         bloqueando = false;
-                        System.out.println(MAGENTA+"*no puedes bloquear dos veces seguidas, te atacan*"+RESET);
+                        System.out.println(Colores.MAGENTA+"*no puedes bloquear dos veces seguidas, te atacan*"+Colores.RESET);
                         
                     }
                     break; 
@@ -413,20 +405,20 @@ public class NotOnRecord {
                     if (refuerzosRestantes > 0) {
                         refuerzosRestantes = refuerzosRestantes - 1; //los refuerzos van disminuyendo, son limitados
                         saludImpostor = 0;
-                        System.out.println(MAGENTA+"*han llegado los refuerzos y han reducido al impostor*"+RESET); 
+                        System.out.println(Colores.MAGENTA+"*han llegado los refuerzos y han reducido al impostor*"+Colores.RESET); 
                     }else {
-                        System.out.println(MAGENTA+"*no quedan refuerzos*"+RESET);
+                        System.out.println(Colores.MAGENTA+"*no quedan refuerzos*"+Colores.RESET);
                     }
                     break;
                 default:
-                    System.out.println(MAGENTA+"*opción no válida, pierdes el turno*"+RESET);
+                    System.out.println(Colores.MAGENTA+"*opción no válida, pierdes el turno*"+Colores.RESET);
             }
 
             //turno del impostor
             if (saludImpostor>0) {
                 dano = (int) (Math.random()*DANO_MAX) + 1; //el daño es aleatorio, entre 1 y  50 de daño, y ponemos +1 para que el daño no sea 0
                 if (bloqueando) { //no nos hacen daño
-                    System.out.println(MAGENTA+"*has bloqueado el ataque del impostor*"+RESET);
+                    System.out.println(Colores.MAGENTA+"*has bloqueado el ataque del impostor*"+Colores.RESET);
                     haBloqueadoAnterior = true;
                     
                 }else{
@@ -435,8 +427,8 @@ public class NotOnRecord {
                     if (saludPortero<0) {
                         saludPortero = 0;
                     }
-                    System.out.println(ROJO+ "*el impostor te ha golpeado*"+ RESET);
-                    System.out.println(ROJO + NEGRITA +"DAÑO RECIBIDO: -"+dano + RESET);
+                    System.out.println(Colores.ROJO+ "*el impostor te ha golpeado*"+ Colores.RESET);
+                    System.out.println(Colores.ROJO + Colores.NEGRITA +"DAÑO RECIBIDO: -"+dano + Colores.RESET);
                 }
                 
             }
@@ -451,10 +443,10 @@ public class NotOnRecord {
             saludPortero = 0;
             sumarError();
             System.out.println("");
-            System.out.println(ROJO+ "El impostor te ha derrotado"+ RESET);
+            System.out.println(Colores.ROJO+ "El impostor te ha derrotado"+ Colores.RESET);
             partidaTerminada = true;
         }else {
-            System.out.println(VERDE+ "Has reducido al impostor"+ RESET);
+            System.out.println(Colores.VERDE+ "Has reducido al impostor"+ Colores.RESET);
             sumarAcierto();
             decidido = true;
         }
@@ -462,84 +454,84 @@ public class NotOnRecord {
     }
 
     public static void mostrarEstadisticas(){
-        System.out.println(NEGRITA+AMARILLO+ "========== FIN DE LA JORNADA =========="+ RESET);
+        System.out.println(Colores.NEGRITA+Colores.AMARILLO+ "========== FIN DE LA JORNADA =========="+ Colores.RESET);
         
         System.out.println("Puntos: "+ puntos);
         System.out.println("Errores: "+ errores +"/"+ MAX_ERRORES);
         System.out.println("Aciertos: "+ aciertos+"/"+ NUM_RESIDENTES);
         if (errores==MAX_ERRORES || saludPortero<=0 ) {
-            System.out.println(ROJO+ NEGRITA+ "GAME OVER"+ RESET);
+            System.out.println(Colores.ROJO+ Colores.NEGRITA+ "GAME OVER"+ Colores.RESET);
         }else if (puntos>=400) {
-            System.out.println(VERDE+ "Valoración: EXPERTO"+ RESET); 
+            System.out.println(Colores.VERDE+ "Valoración: EXPERTO"+ Colores.RESET); 
         }else if (puntos>=200) {
-            System.out.println(AZUL+ "Valoración: PROFESIONAL"+ RESET);
+            System.out.println(Colores.AZUL+ "Valoración: PROFESIONAL"+ Colores.RESET);
         }else {
-            System.out.println(AMARILLO+ "Valoración: NOVATO"+ RESET);
+            System.out.println(Colores.AMARILLO+ "Valoración: NOVATO"+ Colores.RESET);
         }
     }
 
     public static void comoJugar(){
-        System.out.println(CIAN + NEGRITA + "========== CÓMO JUGAR ==========" + RESET);
-            System.out.println(CIAN + "Eres el portero de un edificio. Cada visitante dice vivir allí: investígalo y decide si entra o es un impostor." + RESET);
+        System.out.println(Colores.CIAN + Colores.NEGRITA + "========== CÓMO JUGAR ==========" + Colores.RESET);
+            System.out.println(Colores.CIAN + "Eres el portero de un edificio. Cada visitante dice vivir allí: investígalo y decide si entra o es un impostor." + Colores.RESET);
             System.out.println("");
-            System.out.println(CIAN + NEGRITA + "En cada turno puedes:" + RESET);
-            System.out.println(CIAN + "1. Consultar el registro de residentes y compararlo con lo que dice el visitante." + RESET);
-            System.out.println(CIAN + "2. Pedir el documento, si no te lo ha entregado ya." + RESET);
-            System.out.println(CIAN + "3. Llamar al apartamento (una vez por turno): si hay alguien en casa, te dirá si el residente está dentro." + RESET);
-            System.out.println(CIAN + "4. Tomar una decisión: A (dejar pasar) o B (rechazar)." + RESET);
-            System.out.println(CIAN + "0. Abandonar la jornada." + RESET);
+            System.out.println(Colores.CIAN + Colores.NEGRITA + "En cada turno puedes:" + Colores.RESET);
+            System.out.println(Colores.CIAN + "1. Consultar el registro de residentes y compararlo con lo que dice el visitante." + Colores.RESET);
+            System.out.println(Colores.CIAN + "2. Pedir el documento, si no te lo ha entregado ya." + Colores.RESET);
+            System.out.println(Colores.CIAN + "3. Llamar al apartamento (una vez por turno): si hay alguien en casa, te dirá si el residente está dentro." + Colores.RESET);
+            System.out.println(Colores.CIAN + "4. Tomar una decisión: A (dejar pasar) o B (rechazar)." + Colores.RESET);
+            System.out.println(Colores.CIAN + "0. Abandonar la jornada." + Colores.RESET);
             System.out.println("");
-            System.out.println(CIAN + NEGRITA + "Reglas:" + RESET);
-            System.out.println(CIAN + "- Acertar suma " + PUNTOS_ACIERTO + " puntos. Fallar suma un error y resta puntos de forma creciente." + RESET);
-            System.out.println(CIAN + "- Fallas si dejas pasar a un impostor o rechazas a un residente. Con " + MAX_ERRORES + " errores pierdes la jornada." + RESET);
-            System.out.println(CIAN + "- Un impostor puede falsificar algún dato del documento o presentar uno perfecto. Un mismo visitante puede volver a aparecer." + RESET);
-            System.out.println(CIAN + "- Si rechazas a un impostor, puede huir o atacarte y empezará un duelo." + RESET);
-            System.out.println(CIAN + NEGRITA + "Duelo:" + RESET);
-            System.out.println(CIAN + "1. Atacar: haces un daño aleatorio al impostor." + RESET);
-            System.out.println(CIAN + "2. Bloquear: no recibes daño en esa ronda, pero no puedes bloquear dos veces seguidas." + RESET);
-            System.out.println(CIAN + "3. Pedir refuerzos: reducen al impostor al instante, pero solo tienes " + REFUERZOS_INICIALES + " por partida." + RESET);
-            System.out.println(CIAN + "- Si tu salud llega a 0, pierdes el duelo y la partida. Cada duelo empieza con el impostor al máximo de salud, la tuya se conserva." + RESET);
+            System.out.println(Colores.CIAN + Colores.NEGRITA + "Reglas:" + Colores.RESET);
+            System.out.println(Colores.CIAN + "- Acertar suma " + PUNTOS_ACIERTO + " puntos. Fallar suma un error y resta puntos de forma creciente." + Colores.RESET);
+            System.out.println(Colores.CIAN + "- Fallas si dejas pasar a un impostor o rechazas a un residente. Con " + MAX_ERRORES + " errores pierdes la jornada." + Colores.RESET);
+            System.out.println(Colores.CIAN + "- Un impostor puede falsificar algún dato del documento o presentar uno perfecto. Un mismo visitante puede volver a aparecer." + Colores.RESET);
+            System.out.println(Colores.CIAN + "- Si rechazas a un impostor, puede huir o atacarte y empezará un duelo." + Colores.RESET);
+            System.out.println(Colores.CIAN + Colores.NEGRITA + "Duelo:" + Colores.RESET);
+            System.out.println(Colores.CIAN + "1. Atacar: haces un daño aleatorio al impostor." + Colores.RESET);
+            System.out.println(Colores.CIAN + "2. Bloquear: no recibes daño en esa ronda, pero no puedes bloquear dos veces seguidas." + Colores.RESET);
+            System.out.println(Colores.CIAN + "3. Pedir refuerzos: reducen al impostor al instante, pero solo tienes " + REFUERZOS_INICIALES + " por partida." + Colores.RESET);
+            System.out.println(Colores.CIAN + "- Si tu salud llega a 0, pierdes el duelo y la partida. Cada duelo empieza con el impostor al máximo de salud, la tuya se conserva." + Colores.RESET);
     }
 
     public static void sumarAcierto(){
         aciertos = aciertos + 1;
         puntos = puntos + PUNTOS_ACIERTO; 
-        System.out.println(VERDE + "ACIERTOS: "+ RESET + aciertos +"/"+ NUM_RESIDENTES + RESET);
+        System.out.println(Colores.VERDE + "ACIERTOS: "+ Colores.RESET + aciertos +"/"+ NUM_RESIDENTES + Colores.RESET);
   
     }
 
     public static void sumarError(){
         errores = errores + 1;
         puntos = puntos - PENALIZACION * errores; //la penalización es creciente
-        System.out.println(ROJO + "Errores: " + errores + "/" + MAX_ERRORES + RESET);
+        System.out.println(Colores.ROJO + "Errores: " + errores + "/" + MAX_ERRORES + Colores.RESET);
 
     }
 
     public static void dejarPasar(){
-        System.out.println(CIAN+ NEGRITA+ "PORTERO: "+ RESET+ "Genial, puede pasar");
-        System.out.println(MAGENTA+ "*has dejado pasar al visitante*"+ RESET);
+        System.out.println(Colores.CIAN + Colores.NEGRITA + "PORTERO: " + Colores.RESET + "Genial, puede pasar");
+        System.out.println(Colores.MAGENTA + "*has dejado pasar al visitante*" + Colores.RESET);
         System.out.println("");
         if (esImpostor) {
-            System.out.println(ROJO+ "Has fallado, "+ RESET+ "era un impostor");
+            System.out.println(Colores.ROJO + "Has fallado, " + Colores.RESET + "era un impostor");
             sumarError();
 
         }else {
-            System.out.println(VERDE+ "Has acertado, "+ RESET +"era un residente");
+            System.out.println(Colores.VERDE + "Has acertado, " + Colores.RESET + "era un residente");
             sumarAcierto();
         }
     }
 
     public static void rechazarVisitante() throws IOException{
         if (esImpostor) {
-            System.out.println(CIAN + NEGRITA +"PORTERO: "+ RESET +"¡Eres un impostor!");
+            System.out.println(Colores.CIAN + Colores.NEGRITA + "PORTERO: " + Colores.RESET + "¡Eres un impostor!");
             System.out.println("");
 
             reaccionImpostor();
         
         }else {
-            System.out.println(CIAN + NEGRITA +"PORTERO: "+ RESET +"Lo siento, no puede pasar");
+            System.out.println(Colores.CIAN + Colores.NEGRITA + "PORTERO: " + Colores.RESET + "Lo siento, no puede pasar");
             System.out.println("");
-            System.out.println(ROJO + "Has fallado, "+ RESET +"era un residente");
+            System.out.println(Colores.ROJO + "Has fallado, " + Colores.RESET + "era un residente");
             sumarError();
         }
     }
@@ -547,7 +539,7 @@ public class NotOnRecord {
     public static void reaccionImpostor() throws IOException{
             switch ((int)(Math.random()*2)) {
                 case 0: //huye
-                    System.out.println(MAGENTA+ "EL IMPOSTOR HA SALIDO CORRIENDO"+ RESET);
+                    System.out.println(Colores.MAGENTA + "EL IMPOSTOR HA SALIDO CORRIENDO" + Colores.RESET);
                     sumarAcierto();
 
                     break;
@@ -657,17 +649,17 @@ public class NotOnRecord {
                             
                                 //==============TURNOS==================
                                 System.out.println("");
-                                System.out.println(NEGRITA +"TURNO "+ (contador+1) +RESET);
+                                System.out.println(Colores.NEGRITA +"TURNO "+ (contador+1) +Colores.RESET);
                                 dialogosInicio();
                                 entregaDocumento();
                                     
-                                System.out.println(RESET);
+                                System.out.println(Colores.RESET);
 
                                 do {
 
                                     opcion = mostrarMenuOpciones();
 
-                                    System.out.print(RESET);
+                                    System.out.print(Colores.RESET);
 
                                     if (!opcion.equals("0")) {
                                         switch (opcion) {
@@ -685,7 +677,7 @@ public class NotOnRecord {
                                                     mostrarDecision();
                                                     break; 
                                                 default:
-                                                System.out.println(ROJO+"Elija una opción válida"+RESET);
+                                                System.out.println(Colores.ROJO+"Elija una opción válida"+Colores.RESET);
                                                 break;   
                                             }
                                     }
@@ -711,7 +703,7 @@ public class NotOnRecord {
                     System.out.println("Saliendo del juego.");
                     break;
                 default:
-                    System.out.println(ROJO+ "Opción no válida"+ RESET);
+                    System.out.println(Colores.ROJO+ "Opción no válida"+ Colores.RESET);
                     break;
                 
             }
