@@ -32,6 +32,37 @@ public class NotOnRecord {
                             
     }
 
+    private static String[][] cargarRegistro(){
+        String[][] registro = new String[Ctes.NUM_RESIDENTES][4];
+        //columna: 0-> nombre  1-> piso  2->  DNI  3-> teléfono
+        registro[0][0]="Julián Ramírez"; 
+        registro[0][1] = "3";
+        registro[0][2] = "K23O45P";
+        registro[0][3] = "3030";
+
+        registro[1][0]="Karla Real"; 
+        registro[1][1] = registro[0][1];
+        registro[1][2] = "O13234D";
+        registro[1][3] = registro[0][3];
+
+        registro[2][0]="Sonia Doñoro"; 
+        registro[2][1] = "2";
+        registro[2][2] = "W24509U";
+        registro[2][3] = "2020";
+
+        registro[3][0] = "Fran Pardo";
+        registro[3][1] = registro[2][1];
+        registro[3][2] = "L96436N";
+        registro[3][3] = registro[2][3];
+
+        registro[4][0] = "Cristina Casado";
+        registro[4][1] = "1";
+        registro[4][2] = "K34424F";
+        registro[4][3] = "1010";
+        
+        return registro;
+    }
+
     public static int buscarConviviente(int posResidente, String[][] registro){
         boolean encontrado = false;
         int i = 0;
@@ -568,7 +599,7 @@ public class NotOnRecord {
         BufferedReader leer = new BufferedReader(new InputStreamReader(System.in));
 
         //Array bidimensional de los residentes y sus datos
-        String[][] registro = new String[Ctes.NUM_RESIDENTES][4];
+        String[][] registro = cargarRegistro();
 
         //Estado del jugador: [0] puntos, [1] errores, [2] aciertos, [3] salud del portero, [4] refuerzos restantes
         int[] jugador = new int[5];
@@ -576,34 +607,6 @@ public class NotOnRecord {
         String opcionPrincipal;
 
         //cuerpo del programa
-
-        // ======== 1. CARGA DE DATOS =========
-        //RESIDENTES
-        //columna: 0-> nombre  1-> piso  2->  DNI  3-> teléfono
-        registro[0][0]="Julián Ramírez"; 
-        registro[0][1] = "3";
-        registro[0][2] = "K23O45P";
-        registro[0][3] = "3030";
-
-        registro[1][0]="Karla Real"; 
-        registro[1][1] = registro[0][1];
-        registro[1][2] = "O13234D";
-        registro[1][3] = registro[0][3];
-
-        registro[2][0]="Sonia Doñoro"; 
-        registro[2][1] = "2";
-        registro[2][2] = "W24509U";
-        registro[2][3] = "2020";
-
-        registro[3][0] = "Fran Pardo";
-        registro[3][1] = registro[2][1];
-        registro[3][2] = "L96436N";
-        registro[3][3] = registro[2][3];
-
-        registro[4][0] = "Cristina Casado";
-        registro[4][1] = "1";
-        registro[4][2] = "K34424F";
-        registro[4][3] = "1010";
 
 
         //============INTRO================
