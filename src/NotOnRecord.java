@@ -127,13 +127,7 @@ public class NotOnRecord {
                 break;
 
             case 1:
-                int pisoRandom;
-                do {
-                    pisoRandom = (int) (Math.random() * 4); //para que salga un piso entre 0 y 3
-
-                } while (pisoRandom == Integer.parseInt(datosDeclarados[1]));
-
-                datosDeclarados[1] = String.valueOf(pisoRandom);
+                datosDeclarados[1] = String.valueOf(generarPisoDistinto(datosDeclarados));
             break;
                 
             case 2:
@@ -147,6 +141,17 @@ public class NotOnRecord {
         }
 
         return datosDeclarados;
+    }
+
+    
+    private static int generarPisoDistinto(String[] datosDeclarados){
+        int pisoRandom;
+        do {
+            pisoRandom = (int) (Math.random() * 4); //para que salga un piso entre 0 y 3
+
+        } while (pisoRandom == Integer.parseInt(datosDeclarados[1]));
+
+        return pisoRandom;
     }
 
     public static void dialogosInicio(){
