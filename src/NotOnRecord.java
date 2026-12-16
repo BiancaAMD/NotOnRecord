@@ -63,6 +63,15 @@ public class NotOnRecord {
         return registro;
     }
 
+    private static void iniciarPartida(int[] jugador){
+        //inicializa los datos del portero
+            jugador[0] = 0;                              // puntos
+            jugador[1] = 0;                              // errores
+            jugador[2] = 0;                              // aciertos
+            jugador[3] = Ctes.SALUD_INICIAL;             // salud del portero
+            jugador[4] = Ctes.REFUERZOS_INICIALES;       // refuerzos restantes
+    }
+
     public static int buscarConviviente(int posResidente, String[][] registro){
         boolean encontrado = false;
         int i = 0;
@@ -618,12 +627,9 @@ public class NotOnRecord {
             switch (opcionPrincipal) {
                 case "1": {
                        
-                        //INICIALIZO LA PARTIDA
-                        jugador[0] = 0;                              // puntos
-                        jugador[1] = 0;                              // errores
-                        jugador[2] = 0;                              // aciertos
-                        jugador[3] = Ctes.SALUD_INICIAL;             // salud del portero
-                        jugador[4] = Ctes.REFUERZOS_INICIALES;       // refuerzos restantes
+                        //INICIALIZO LA PARTIDA 
+                        iniciarPartida(jugador); //cargo los datos del jugador 
+                        
                         boolean partidaTerminada = false;
                         
 
