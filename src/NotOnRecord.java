@@ -31,7 +31,7 @@ public class NotOnRecord {
                         "█   █  ███    █       ███  █   █    █   █ █████  ███   ███  █   █ ████  ");
                             
     }
-
+    
     private static String[][] cargarRegistro(){
         String[][] registro = new String[Ctes.NUM_RESIDENTES][4];
         //columna: 0-> nombre  1-> piso  2->  DNI  3-> teléfono
@@ -71,6 +71,11 @@ public class NotOnRecord {
             jugador[3] = Ctes.SALUD_INICIAL;             // salud del portero
             jugador[4] = Ctes.REFUERZOS_INICIALES;       // refuerzos restantes
     }
+
+    private static boolean esFinPartida(int[] jugador){
+        return jugador[1]==Ctes.MAX_ERRORES || jugador[3]<=0 ;
+    }
+
 
     public static int buscarConviviente(int posResidente, String[][] registro){
         boolean encontrado = false;
@@ -510,7 +515,7 @@ public class NotOnRecord {
         System.out.println("Puntos: "+ jugador[0]);
         System.out.println("Errores: "+ jugador[1] +"/"+ Ctes.MAX_ERRORES);
         System.out.println("Aciertos: "+ jugador[2]+"/"+ Ctes.NUM_RESIDENTES);
-        if (jugador[1]==Ctes.MAX_ERRORES || jugador[3]<=0 ) {
+        if (esFinPartida(jugador)) {
             System.out.println(Colores.ROJO+ Colores.NEGRITA+ "GAME OVER"+ Colores.RESET);
         }else if (jugador[0]>=400) {
             System.out.println(Colores.VERDE+ "Valoración: EXPERTO"+ Colores.RESET); 
@@ -629,7 +634,7 @@ public class NotOnRecord {
                        
                         //INICIALIZO LA PARTIDA 
                         iniciarPartida(jugador); //cargo los datos del jugador 
-                        
+
                         boolean partidaTerminada = false;
                         
 
@@ -704,7 +709,7 @@ public class NotOnRecord {
                                     partidaTerminada = true; //corta el bucle de turnos
                                 }else {
                                     //la partida termina por demasiados errores o por perder el duelo
-                                    partidaTerminada = jugador[1]==Ctes.MAX_ERRORES || jugador[3]<=0;
+                                    partidaTerminada = esFinPartida(jugador);
                                 }
 
                         }
