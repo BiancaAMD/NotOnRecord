@@ -293,8 +293,7 @@ public class NotOnRecord {
     public static boolean llamar(int posResidente, int posConviviente, String[][] registro, boolean convivienteEnCasa, boolean esImpostor, boolean llamadaRealizada, BufferedReader leer) throws IOException{
         if (llamadaRealizada==false) {
                                                     
-            System.out.println("Escriba el número de teléfono del apartamento: ");
-            String numeroTelefono = leer.readLine();
+            String numeroTelefono = Lector.pedirTexto(leer, "Escriba el número de teléfono del apartamento: ");
             System.out.println("Llamando...");
 
             llamadaRealizada = true;
@@ -355,8 +354,7 @@ public class NotOnRecord {
             
             System.out.println("OPCIÓN A: Dejar pasar");
             System.out.println("OPCIÓN B: Rechazar entrada");
-            System.out.print("Seleccione una opción: ");
-            decision = leer.readLine();
+            decision = Lector.pedirTexto(leer, "Seleccione una opción: ");
             if (!decision.equalsIgnoreCase("A") && !decision.equalsIgnoreCase("B")) {
                 System.out.println(Colores.ROJO+ Colores.NEGRITA+ "Tome una decisión válida"+ Colores.RESET);
             }
@@ -413,12 +411,10 @@ public class NotOnRecord {
                     saludImpostor = pedirRefuerzos(refuerzosRestantes, saludImpostor);
                     refuerzosRestantes = restarRefuerzo(refuerzosRestantes);
                     break;
-                default:
-                    System.out.println(Colores.MAGENTA+"*opción no válida, pierdes el turno*"+Colores.RESET);
             }
 
             //turno del impostor
-            saludPortero = ataqueImpostor(saludImpostor, saludPortero, haBloqueadoAnterior, bloqueando);
+            saludPortero = ataqueImpostor(saludImpostor, saludPortero, bloqueando);
 
             haBloqueadoAnterior = bloqueando;
             
@@ -450,7 +446,8 @@ public class NotOnRecord {
         return saludImpostor;
     }
 
-    private static int ataqueImpostor(int saludImpostor, int saludPortero, boolean haBloqueadoAnterior, boolean bloqueando){
+    private static int ataqueImpostor(int saludImpostor, int saludPortero, boolean bloqueando){
+        boolean haBloqueadoAnterior = false;
             if (saludImpostor>0) {
                 int dano = (int) (Math.random()*Ctes.DANO_MAX) + 1; //el daño es aleatorio, entre 1 y  50 de daño, y ponemos +1 para que el daño no sea 0
                 if (bloqueando) { //no nos hacen daño
@@ -704,9 +701,7 @@ public class NotOnRecord {
                                                 case "4":
                                                     mostrarDecision(esImpostor, jugador, leer);
                                                     break; 
-                                                default:
-                                                System.out.println(Colores.ROJO+"Elija una opción válida"+Colores.RESET);
-                                                break;   
+                  
                                             }
                                     }
 
@@ -734,9 +729,7 @@ public class NotOnRecord {
                 case "3":
                     System.out.println("Saliendo del juego.");
                     break;
-                default:
-                    System.out.println(Colores.ROJO+ "Opción no válida"+ Colores.RESET);
-                    break;
+
                 
             }
                 

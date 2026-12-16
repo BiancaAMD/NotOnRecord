@@ -15,11 +15,13 @@ public class Lector {
             opcion = leer.readLine();
 
             if (opcion.isEmpty()) {
+                System.out.println(Colores.ROJO+"Selecciona una opción"+Colores.RESET);
                 valido = false;
             }
 
             for (int i = 0; i < opcion.length(); i++) {
                 if (opcion.charAt(i) < '0' || opcion.charAt(i) > '9') {
+                    System.out.println(Colores.ROJO+"Opción no válida"+Colores.RESET);
                     valido = false;
                 }
             }
@@ -28,6 +30,7 @@ public class Lector {
                 int numero = Integer.parseInt(opcion);
 
                 if (numero < min || numero > max) {
+                    System.out.println(Colores.ROJO+"Elige una de las opciones disponibles ("+min+"-"+max+")"+Colores.RESET);
                     valido = false;
                 }
             }
