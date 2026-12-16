@@ -76,6 +76,10 @@ public class NotOnRecord {
         return jugador[1]==Ctes.MAX_ERRORES || jugador[3]<=0 ;
     }
 
+    private static boolean hayConvivienteEnCasa(int posConviviente){
+        return posConviviente != -1 && Math.random() < 0.5;
+         //si no vive solo y el num random es menor q 0.5 hay conviviente
+    }
 
     public static int buscarConviviente(int posResidente, String[][] registro){
         boolean encontrado = false;
@@ -653,7 +657,7 @@ public class NotOnRecord {
 
                             //buscamos al otro residente del mismo piso y generamos si estará en casa o no
                             int posConviviente = buscarConviviente(posResidente, registro);
-                            boolean convivienteEnCasa = posConviviente != -1 && Math.random() < 0.5; //si no vive solo y el num random es menor q 0.5 hay conviviente
+                            boolean convivienteEnCasa = hayConvivienteEnCasa(posConviviente);
 
 
                             //EN EL CASO DE QUE SEA IMPOSTOR: uno de los tres datos se altera o no
