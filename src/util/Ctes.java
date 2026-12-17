@@ -10,5 +10,5 @@ public class Ctes {
         //duelo
         public static final int REFUERZOS_INICIALES = 1;
         public static final int SALUD_INICIAL = 100;
-        public static final int DANO_MAX = 50; //daño max que se puede hacer
+        public static final int DANO_MAX = 30; //daño max que se puede hacer
 }

@@ -1,15 +1,11 @@
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-
 import util.Colores;
 import util.Ctes;
 import util.Lector;
 
 public class NotOnRecord {
-
-    // El estado del jugador va en un array que se pasa a los métodos (un array se comparte, un int se copia):
-    // jugador[0] = puntos | jugador[1] = errores | jugador[2] = aciertos | jugador[3] = salud del portero | jugador[4] = refuerzos restantes
 
     public static String mostrarMenuInicio(BufferedReader leer) throws IOException{
             String opcion;
@@ -62,7 +58,9 @@ public class NotOnRecord {
         
         return registro;
     }
-
+    
+    // El estado del jugador va en un array que se pasa a los métodos (un array se comparte, un int se copia):
+    // jugador[0] = puntos | jugador[1] = errores | jugador[2] = aciertos | jugador[3] = salud del portero | jugador[4] = refuerzos restantes
     private static void iniciarPartida(int[] jugador){
         //inicializa los datos del portero
             jugador[0] = 0;                              // puntos
@@ -142,7 +140,6 @@ public class NotOnRecord {
 
         return datosDeclarados;
     }
-
     
     private static int generarPisoDistinto(String[] datosDeclarados){
         int pisoRandom;
@@ -405,6 +402,9 @@ public class NotOnRecord {
             
                 case "2":
                     bloqueando = bloquear(haBloqueadoAnterior);
+                    if (bloqueando) {
+                        saludImpostor = atacar(saludImpostor);
+                    }
                     break; 
         
                 case "3":
@@ -429,10 +429,9 @@ public class NotOnRecord {
             System.out.println("VIDA: "+ saludPortero + "/"+ Ctes.SALUD_INICIAL + " | VIDA IMPOSTOR: " + saludImpostor +"/"+ Ctes.SALUD_INICIAL);
             System.out.println("");
             System.out.println("1. Atacar");
-            System.out.println("2. Bloquear ataque");
+            System.out.println("2. Bloquear ataque y contraatacar");
             System.out.println("3. Pedir refuerzos ("+ refuerzosRestantes +")");     
     }
-
 
     public static int atacar(int saludImpostor){
         int dano = (int) (Math.random()*Ctes.DANO_MAX) + 1;
@@ -447,15 +446,12 @@ public class NotOnRecord {
     }
 
     private static int ataqueImpostor(int saludImpostor, int saludPortero, boolean bloqueando){
-        boolean haBloqueadoAnterior = false;
             if (saludImpostor>0) {
                 int dano = (int) (Math.random()*Ctes.DANO_MAX) + 1; //el daño es aleatorio, entre 1 y  50 de daño, y ponemos +1 para que el daño no sea 0
                 if (bloqueando) { //no nos hacen daño
                     System.out.println(Colores.MAGENTA+"*has bloqueado el ataque del impostor*"+Colores.RESET);
-                    haBloqueadoAnterior = true;
                     
                 }else{
-                    haBloqueadoAnterior = false;
                     saludPortero = saludPortero - dano;
                     if (saludPortero<0) {
                         saludPortero = 0;
@@ -472,7 +468,7 @@ public class NotOnRecord {
         boolean bloqueando;
         if (haBloqueadoAnterior==false) {
         bloqueando = true;
-        System.out.println(Colores.MAGENTA+"*te proteges del siguiente golpe*"+Colores.RESET);
+        System.out.println(Colores.MAGENTA+"*te proteges del siguiente golpe y contraatacas*"+Colores.RESET);
         System.out.println("");
         }else {
             bloqueando = false;
@@ -512,9 +508,6 @@ public class NotOnRecord {
 
     }
 
-
-
-    
     public static void mostrarEstadisticas(int[] jugador){
         System.out.println(Colores.NEGRITA+Colores.AMARILLO+ "========== FIN DE LA JORNADA =========="+ Colores.RESET);
         
@@ -642,8 +635,7 @@ public class NotOnRecord {
                         iniciarPartida(jugador); //cargo los datos del jugador 
 
                         boolean partidaTerminada = false;
-                        
-
+                    
                         //============JUEGO================
 
                         for (int contador = 0; contador < Ctes.NUM_RESIDENTES && !partidaTerminada; contador++) {
@@ -671,55 +663,54 @@ public class NotOnRecord {
                                 }
                             }                            
                             
-                                //==============TURNOS==================
-                                System.out.println("");
-                                System.out.println(Colores.NEGRITA +"TURNO "+ (contador+1) +Colores.RESET);
-                                dialogosInicio();
-                                boolean documentoEntregado = entregaDocumento(datosDeclarados);
-                                    
-                                System.out.println(Colores.RESET);
+                            //==============TURNOS==================
+                            System.out.println("");
+                            System.out.println(Colores.NEGRITA +"TURNO "+ (contador+1) +Colores.RESET);
+                            dialogosInicio();
+                            boolean documentoEntregado = entregaDocumento(datosDeclarados);
+                                
+                            System.out.println(Colores.RESET);
 
-                                String opcion;
-                                do {
+                            String opcion;
+                            do {
 
-                                    opcion = mostrarMenuOpciones(leer);
+                                opcion = mostrarMenuOpciones(leer);
 
-                                    System.out.print(Colores.RESET);
+                                System.out.print(Colores.RESET);
 
-                                    if (!opcion.equals("0")) {
-                                        switch (opcion) {
-                                                case "1":
-                                                    mostrarRegistro(registro);
-                                                    break;
-                                            
-                                                case "2":
-                                                    documentoEntregado = pedirDocumento(documentoEntregado, datosDeclarados);
-                                                    break;
-                                                case "3":
-                                                    llamadaRealizada = llamar(posResidente, posConviviente, registro, convivienteEnCasa, esImpostor, llamadaRealizada, leer);
-                                                    break;
-                                                case "4":
-                                                    mostrarDecision(esImpostor, jugador, leer);
-                                                    break; 
-                  
-                                            }
-                                    }
-
-                                // el turno acaba al abandonar (0) o al tomar una decisión (4)
-                                } while (!opcion.equals("0") && !opcion.equals("4"));
-
-                                if (opcion.equals("0")) {
-                                    System.out.println("Has abandonado la jornada");
-                                    partidaTerminada = true; //corta el bucle de turnos
-                                }else {
-                                    //la partida termina por demasiados errores o por perder el duelo
-                                    partidaTerminada = esFinPartida(jugador);
+                                if (!opcion.equals("0")) {
+                                    switch (opcion) {
+                                            case "1":
+                                                mostrarRegistro(registro);
+                                                break;
+                                        
+                                            case "2":
+                                                documentoEntregado = pedirDocumento(documentoEntregado, datosDeclarados);
+                                                break;
+                                            case "3":
+                                                llamadaRealizada = llamar(posResidente, posConviviente, registro, convivienteEnCasa, esImpostor, llamadaRealizada, leer);
+                                                break;
+                                            case "4":
+                                                mostrarDecision(esImpostor, jugador, leer);
+                                                break; 
+            
+                                        }
                                 }
 
+                            // el turno acaba al abandonar (0) o al tomar una decisión (4)
+                            } while (!opcion.equals("0") && !opcion.equals("4"));
+
+                            if (opcion.equals("0")) {
+                                System.out.println("Has abandonado la jornada");
+                                partidaTerminada = true; //corta el bucle de turnos
+                            }else {
+                                //la partida termina por demasiados errores o por perder el duelo
+                                partidaTerminada = esFinPartida(jugador);
+                            }
                         }
+
                     //RESUMEN CON ESTADISTICAS
                     mostrarEstadisticas(jugador);
-
                     break;
                 }
                 
