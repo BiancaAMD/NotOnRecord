@@ -608,7 +608,7 @@ public class NotOnRecord {
     }
 
     public static void main(String[] args) throws IOException{
-        //parte declarativa: solo lo imprescindible, el resto va dentro de los métodos o del turno que lo usa
+        //parte declarativa
         BufferedReader leer = new BufferedReader(new InputStreamReader(System.in));
 
         //Array bidimensional de los residentes y sus datos
@@ -619,15 +619,10 @@ public class NotOnRecord {
 
         String opcionPrincipal;
 
-        //cuerpo del programa
-
-
         //============INTRO================
         mostrarNombreJuego();
-
         do {
             opcionPrincipal = mostrarMenuInicio(leer);
-
             switch (opcionPrincipal) {
                 case "1": {
                        
@@ -668,14 +663,10 @@ public class NotOnRecord {
                             System.out.println(Colores.NEGRITA +"TURNO "+ (contador+1) +Colores.RESET);
                             dialogosInicio();
                             boolean documentoEntregado = entregaDocumento(datosDeclarados);
-                                
                             System.out.println(Colores.RESET);
-
                             String opcion;
                             do {
-
                                 opcion = mostrarMenuOpciones(leer);
-
                                 System.out.print(Colores.RESET);
 
                                 if (!opcion.equals("0")) {
@@ -713,18 +704,14 @@ public class NotOnRecord {
                     mostrarEstadisticas(jugador);
                     break;
                 }
-                
+            
                 case "2":
                     comoJugar();
                     break;
                 case "3":
                     System.out.println("Saliendo del juego.");
-                    break;
-
-                
+                    break; 
             }
-                
-            
         } while (!opcionPrincipal.equals("3"));
         
     }

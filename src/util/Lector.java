@@ -17,15 +17,16 @@ public class Lector {
             if (opcion.isEmpty()) {
                 System.out.println(Colores.ROJO+"Selecciona una opción"+Colores.RESET);
                 valido = false;
+            }else if (opcion.charAt(0) < '0' || opcion.charAt(0) > '9') {
+                System.out.println(Colores.ROJO+"Opción no válida"+Colores.RESET);
+                valido = false;
+            }else if (opcion.length()>1) {
+                System.out.println(Colores.ROJO+"Opción no válida"+Colores.RESET);
+                valido = false;
+
             }
 
-            for (int i = 0; i < opcion.length(); i++) {
-                if (opcion.charAt(i) < '0' || opcion.charAt(i) > '9') {
-                    System.out.println(Colores.ROJO+"Opción no válida"+Colores.RESET);
-                    valido = false;
-                }
-            }
-
+        
             if (valido) {
                 int numero = Integer.parseInt(opcion);
 
@@ -43,8 +44,11 @@ public class Lector {
 
     public static String pedirTexto(BufferedReader leer, String mensaje)throws IOException{
         String texto;
-        System.out.print(mensaje);
-        texto = leer.readLine();
+        do {
+            System.out.print(mensaje);
+            texto = leer.readLine();  
+        } while (texto.isEmpty());
+
         return texto;
     }
     
