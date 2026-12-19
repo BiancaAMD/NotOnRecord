@@ -7,7 +7,7 @@ import util.Lector;
 
 public class NotOnRecord {
 
-    public static String mostrarMenuInicio(BufferedReader leer) throws IOException{
+    private static String mostrarMenuInicio(BufferedReader leer) throws IOException{
             String opcion;
             System.out.println("");
             System.out.println(Colores.NEGRITA + Colores.AMARILLO + "========== MENÚ PRINCIPAL ==========" + Colores.RESET );
@@ -18,7 +18,7 @@ public class NotOnRecord {
             return opcion;
     }
 
-    public static void mostrarNombreJuego(){
+    private static void mostrarNombreJuego(){
         System.out.println("");
         System.out.println("█   █  ███  █████     ███  █   █    ████  █████  ███   ███  ████  ████  \r\n" + //
                         "██  █ █   █   █      █   █ ██  █    █   █ █     █     █   █ █   █ █   █ \r\n" + //
