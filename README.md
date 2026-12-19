@@ -7,7 +7,7 @@
 ![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white)
 ![Plataforma](https://img.shields.io/badge/Plataforma-Consola-black?logo=windowsterminal&logoColor=white)
 ![Proyecto](https://img.shields.io/badge/Proyecto-1.%C2%BA%20DAW-blue)
-![Estado](https://img.shields.io/badge/Estado-1.%C2%AA%20evaluaci%C3%B3n%20completa-brightgreen)
+![Estado](https://img.shields.io/badge/Estado-2.%C2%AA%20evaluaci%C3%B3n%20en%20curso-yellow)
 
 *Inspirado en **That's Not My Neighbor** y **Papers, Please***
 
@@ -19,9 +19,9 @@
 
 **Not On Record** es un videojuego de texto que se juega en la consola, escrito en **Java** como proyecto de la asignatura de Programación de 1.º de DAW (Desarrollo de Aplicaciones Web). No tiene gráficos ni ventanas: se juega leyendo mensajes y escribiendo opciones con el teclado.
 
-Todo el programa está en un único fichero, `src/NotOnRecord.java`, dentro del método `main`. Es intencionado: en la 1.ª evaluación solo se trabajan variables, estructuras de control y arrays, sin métodos propios ni clases (eso llega en la 2.ª evaluación, ver [plan de desarrollo](#plan-de-desarrollo)).
+El código está dividido en **métodos** dentro de `src/NotOnRecord.java`, con las constantes, los colores y la lectura del teclado en el paquete `util`. No hay variables globales: el estado de la partida viaja entre los métodos como parámetros. El diseño de las clases del modelo (Residente, Visitante, Portero y Duelo) está en la documentación y se programará en la siguiente entrega.
 
-Además del código, el repositorio incluye en `docs/` la **memoria del proyecto en PDF**, con el diseño, la tabla de pruebas y las capturas del juego funcionando.
+El repositorio incluye en `docs/` la **documentación del proyecto**: requisitos, casos de uso, módulos, diseño de la interfaz, diagrama de clases UML, plan de pruebas e incidencias.
 
 ---
 
@@ -29,9 +29,9 @@ Además del código, el repositorio incluye en `docs/` la **memoria del proyecto
 
 Eres el **portero** de un edificio residencial. Durante una jornada van llegando visitantes que dicen vivir allí y te piden que les abras.
 
-Tienes un **registro** con los residentes reales (nombre, piso, DNI y teléfono). Tu trabajo es **investigar quién es quién** y decidir si dejas pasar al visitante o lo rechazas. Algunos visitantes son **impostores** que se hacen pasar por un residente. Si rechazas a un impostor, puede huir o atacarte.
+Tienes un **registro** con los 5 residentes reales (nombre, piso, DNI y teléfono). Tu trabajo es **investigar quién es quién** y decidir si dejas pasar al visitante o lo rechazas. Algunos visitantes son **impostores** que se hacen pasar por un residente. Si rechazas a un impostor, puede huir o atacarte.
 
-> ⚠️ No todo lo que parece sospechoso es culpable: el visitante puede no entregar el documento y la persona que vive con él puede no estar en casa.
+>  No todo lo que parece sospechoso es culpable: el visitante puede no entregar el documento y la persona que vive con él puede no estar en casa.
 
 ---
 
@@ -105,8 +105,8 @@ Si un impostor rechazado te ataca, hay un combate por turnos. Los dos empiezan c
 
 | Acción | Efecto |
 |:-:|---|
-| **1. Atacar** | Daño aleatorio entre 1 y 50 |
-| **2. Bloquear ataque** | El siguiente golpe del impostor queda bloqueado y no te hace daño. **No se puede bloquear dos rondas seguidas** |
+| **1. Atacar** | Daño aleatorio entre 1 y 30 |
+| **2. Bloquear ataque y contraatacar** | Bloqueas el golpe del impostor (no te hace daño) y le devuelves un golpe. **No se puede bloquear dos rondas seguidas** |
 | **3. Pedir refuerzos** | Reducen al impostor al instante. Solo hay **1** por partida |
 
 Si ganas el duelo, cuenta como acierto. Si pierdes, cuenta como error y **termina la partida**.
@@ -133,9 +133,9 @@ Al final de la jornada se muestran puntos, errores y aciertos, junto con una val
 
 | Puntos | Valoración |
 |:-:|---|
-| 400 o más | 🏆 **EXPERTO** |
-| 200 o más | 👍 **PROFESIONAL** |
-| menos de 200 | 🔰 **NOVATO** |
+| 400 o más |  **EXPERTO** |
+| 200 o más |  **PROFESIONAL** |
+| menos de 200 |  **NOVATO** |
 
 ---
 
@@ -143,7 +143,7 @@ Al final de la jornada se muestran puntos, errores y aciertos, junto con una val
 
 ### Requisitos
 
-- **JDK 25 o compatible.** El código usa `"\s"` (espacio en un texto), que necesita Java 15 o más.
+- **JDK 17 o superior.** El código usa `"\s"` (espacio en un texto), que necesita Java 15 o más.
 - Un terminal que muestre colores ANSI (el de VS Code, Linux o macOS lo hacen; en Windows, Windows Terminal o PowerShell actual).
 - Opcional: **VS Code** con el *Extension Pack for Java*.
 
@@ -165,7 +165,7 @@ cd NotOnRecord
 2. Compila el código. Se crea la carpeta `bin/` con el resultado:
 
 ```bash
-javac -d bin src/NotOnRecord.java
+javac -d bin -sourcepath src src/NotOnRecord.java
 ```
 
 3. Ejecuta el juego:
@@ -183,38 +183,43 @@ Si usas VS Code, también puedes abrir la carpeta y pulsar **▶ Run** sobre la 
 ```text
 NotOnRecord/
 ├── src/
-│   └── NotOnRecord.java                      # Código fuente del juego (todo en un único main)
-├── docs/
-│   └── Memoria_JuegoEV1_BiancaDomozina.pdf   # Memoria: diseño, pruebas y capturas
-├── .gitignore                                # Evita subir archivos generados (*.class, bin/…)
-└── README.md                                 # Este documento
+│   ├── NotOnRecord.java      # Clase principal: main y los métodos del juego
+│   ├── model/                # Carpeta de las clases del modelo
+│   └── util/
+│       ├── Colores.java      # Códigos de color ANSI
+│       ├── Ctes.java         # Constantes del juego
+│       └── Lector.java       # Lectura y validación del teclado
+├── docs/                     # Documentación del proyecto
+├── .vscode/settings.json
+├── .gitignore                # Evita subir archivos generados (*.class, bin/…)
+└── README.md                 # Este documento
 ```
 
-La carpeta `bin/` aparece al compilar. Esta versión no usa librerías externas.
+La carpeta `bin/` aparece al compilar. No se usan librerías externas.
 
 ---
 
-## Conceptos de la 1.ª evaluación aplicados
+## Conceptos aplicados
 
-- Variables, constantes (`final`, en MAYÚSCULAS) y operadores aritméticos, relacionales y lógicos.
+- Variables, constantes (`final`, en MAYÚSCULAS, en `util.Ctes`) y operadores aritméticos, relacionales y lógicos.
 - Entrada con `BufferedReader` y salida con `println` / `printf`.
 - Estructuras de control: `if`, `switch`, `for`, `while` y `do-while`.
-- Arrays unidimensionales: registro en arrays paralelos (`nombres`, `pisos`, `dnis`, `telefonos`), datos del visitante y letras para estropear el DNI, con recorrido, búsqueda, selección y actualización.
+- Arrays: el registro es un `String[][]` (5 residentes × nombre, piso, DNI y teléfono) y el estado de la partida un `int[]`.
+- Métodos con parámetros y valor de retorno. Los arrays se pasan por referencia y los `int` y `boolean` por copia, por eso se devuelven con `return`.
+- Paquetes (`util`, `model`) y clases de utilidad: `Ctes`, `Colores` y `Lector`.
 - Números aleatorios con `Math.random()` para elegir residente, tipo de impostor, daño y probabilidades.
 
 ---
 
-## Cambios de esta versión
+## Cambios de esta versión (2.0)
 
-Esta entrega **no añade funcionalidades nuevas**: corrige el código y mejora la documentación tras la revisión del profesor.
-
-- Al rechazar a un visitante, el mensaje depende del resultado real (ya no acusa de impostor antes de comprobarlo).
-- Perder por errores y perder un duelo tienen mensajes distintos.
-- El bloqueo del duelo ya no se puede repetir dos rondas seguidas.
-- La salud nunca baja de 0.
-- Los refuerzos iniciales y otros valores fijos pasan a ser constantes con nombre.
-- Se ha completado la opción **Cómo jugar** del menú.
-- La memoria PDF se ha reconstruido con índice, tabla de pruebas completa y capturas numeradas.
+- El juego se ha dividido en métodos: menús, generación del visitante, documento, llamada, decisión y duelo.
+- El registro pasa de cuatro arrays paralelos a un array bidimensional.
+- Se eliminan las variables globales: el estado del jugador viaja por parámetros.
+- Nuevos paquetes `util` (`Ctes`, `Colores`, `Lector`) y `model`.
+- `Lector` centraliza la lectura del teclado y valida las opciones de los menús.
+- El bloqueo del duelo ahora **contraataca**, y el daño máximo baja de 50 a 30.
+- Documentación nueva en `docs/`.
 
 ---
 
@@ -223,22 +228,19 @@ Esta entrega **no añade funcionalidades nuevas**: corrige el código y mejora l
 | Evaluación | Contenido | Estado |
 |:-:|---|:-:|
 | **1.ª** | Versión por consola: variables, constantes, operadores, entrada/salida, estructuras de control y arrays unidimensionales | ✅ Completa |
-| **2.ª** | Programación orientada a objetos: modularización en métodos y clases (`Residente`, `Visitante`, `Impostor`…), herencia, polimorfismo y excepciones | ⏳ Pendiente |
+| **2.ª** | Modularización en métodos y clases (`Residente`, `Visitante`, `Portero` y `Duelo`), y después herencia, polimorfismo y excepciones | 🔧 En curso |
 | **3.ª** | Colecciones, ficheros, base de datos y, si hay tiempo, interfaz gráfica | ⏳ Pendiente |
 
-### Hoja de ruta de la 1.ª evaluación
+### Hoja de ruta de la 2.ª evaluación
 
-- [x] Generar un visitante a partir del registro de residentes
-- [x] Alterar un dato aleatorio del impostor para crear la pista
-- [x] Mostrar al visitante y su documento en pantalla
-- [x] Menú de investigación (`do-while` + `switch`) con validación de opción
-- [x] Llamada al apartamento con conviviente
-- [x] Decisión final y comparación con la verdad
-- [x] Duelo con salud, bloqueo limitado y refuerzos
-- [x] Puntuación, errores y fin de partida
-- [x] Colores ANSI en la consola
-- [x] Opción «Cómo jugar» completa
-- [x] Memoria PDF con pruebas y capturas
+- [x] Registro en array bidimensional
+- [x] Dividir el juego en métodos
+- [x] Eliminar las variables globales
+- [x] Paquete `util` con `Ctes`, `Colores` y `Lector`
+- [x] El bloqueo del duelo contraataca
+- [x] Documentación y diseño de clases (UML)
+- [ ] Programar las clases del modelo
+- [ ] Sacar el bucle de turnos de `main`
 
 ---
 
